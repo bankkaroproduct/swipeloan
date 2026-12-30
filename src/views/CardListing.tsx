@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { analytics } from "@/services/analytics";
 import { Link } from "@/components/Link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import Navigation from "@/components/Navigation";
+import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -644,7 +645,7 @@ const CardListing = () => {
           }).length;
           const ineligibleInPage = totalInPage - eligibleInPage;
 
-          toast.success("Eligibility criteria applied!", {
+          toast.success("Eligibility criteria applied", {
             description: `${ineligibleInPage} cards filtered out. Showing ${eligibleInPage} eligible cards.`
           });
           confetti({
@@ -742,7 +743,7 @@ const CardListing = () => {
           ...prev,
           [currentCategory]: savings
         }));
-        toast.success("Savings calculated!", {
+        toast.success("Savings calculated", {
           description: `Found savings for ${Object.keys(savings).length} cards`
         });
         confetti({
@@ -775,7 +776,7 @@ const CardListing = () => {
       <CollapsibleContent className="pt-2 space-y-2 pl-1">
         {[{
           id: 'all',
-          label: 'All Cards',
+          label: 'All cards',
           icon: CreditCard
         }, {
           id: 'fuel',
@@ -787,7 +788,7 @@ const CardListing = () => {
           icon: ShoppingBag
         }, {
           id: 'online-food',
-          label: 'Food Delivery',
+          label: 'Food delivery',
           icon: ShoppingCart
         }, {
           id: 'dining',
@@ -801,7 +802,7 @@ const CardListing = () => {
           id: 'travel',
           label: 'Travel',
           icon: Plane
-        }].map(cat => <label key={cat.id} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        }].map(cat => <label key={cat.id} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-outline hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="radio" name="category" className="accent-brand-primary w-5 h-5" checked={filters.category === cat.id} onChange={() => handleFilterChange('category', cat.id)} />
           <cat.icon className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
           <span className="text-sm text-brand-text flex-1">{cat.label}</span>
@@ -812,15 +813,15 @@ const CardListing = () => {
     {/* Annual Fee Range - Collapsed by default */}
     <Collapsible defaultOpen={false} onOpenChange={(open) => { if (open) trackFilterFeeRangeOpened(); }}>
       <CollapsibleTrigger className="flex items-center justify-between w-full px-3 py-2 hover:bg-brand-surface rounded-panel transition-colors text-left touch-target">
-        <h3 className="sm-eyebrow">Annual Fee Range</h3>
+        <h3 className="sm-eyebrow">Annual fee range</h3>
         <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 space-y-2 pl-1">
         {[{
-          label: 'All Fees',
+          label: 'All fees',
           value: ''
         }, {
-          label: 'Lifetime Free (₹0)',
+          label: 'Lifetime free (₹0)',
           value: 'free'
         }, {
           label: '₹1 - ₹1,000',
@@ -834,7 +835,7 @@ const CardListing = () => {
         }, {
           label: '₹5,001+',
           value: '5001+'
-        }].map(fee => <label key={fee.value} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        }].map(fee => <label key={fee.value} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-outline hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="radio" name="annualFee" className="accent-brand-primary w-5 h-5" checked={filters.annualFees === fee.value} onChange={() => handleFilterChange('annualFees', fee.value)} />
           <span className="text-sm text-brand-text">{fee.label}</span>
         </label>)}
@@ -844,16 +845,16 @@ const CardListing = () => {
     {/* Credit Score - Collapsed by default - COMMENTED OUT */}
     {/* <Collapsible defaultOpen={false}>
         <CollapsibleTrigger className="flex items-center justify-between w-full p-3 hover:bg-muted/50 rounded-lg transition-colors">
-          <h3 className="font-semibold">Credit Score</h3>
+          <h3 className="font-semibold">Credit score</h3>
           <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
         </CollapsibleTrigger>
         <CollapsibleContent className="pt-3 space-y-2">
           {[
-            { label: 'All Scores', value: '' },
+            { label: 'All scores', value: '' },
             { label: 'Below 600', value: '0-600' },
-            { label: 'Upto 650', value: '0-650' },
-            { label: 'Upto 750', value: '0-750' },
-            { label: 'Upto 800', value: '0-800' }
+            { label: 'Up to 650', value: '0-650' },
+            { label: 'Up to 750', value: '0-750' },
+            { label: 'Up to 800', value: '0-800' }
           ].map((score) => (
             <label key={score.value} className="flex items-center gap-2 cursor-pointer">
               <input 
@@ -872,11 +873,11 @@ const CardListing = () => {
     {/* Card Network - Collapsed by default */}
     <Collapsible defaultOpen={false} onOpenChange={(open) => { if (open) trackFilterNetworkOpened(); }}>
       <CollapsibleTrigger className="flex items-center justify-between w-full px-3 py-2 hover:bg-brand-surface rounded-panel transition-colors text-left touch-target">
-        <h3 className="sm-eyebrow">Card Network</h3>
+        <h3 className="sm-eyebrow">Card network</h3>
         <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 space-y-2 pl-1">
-        {['VISA', 'Mastercard', 'RuPay', 'AmericanExpress'].map(network => <label key={network} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        {['VISA', 'Mastercard', 'RuPay', 'AmericanExpress'].map(network => <label key={network} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-outline hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="checkbox" className="accent-brand-primary w-5 h-5" checked={filters.card_networks.includes(network)} onChange={e => {
             if (e.target.checked) {
               trackFilterNetworkSelected(network);
@@ -899,7 +900,7 @@ const CardListing = () => {
         <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 space-y-2 pl-1 max-h-80 overflow-y-auto pr-1">
-        {bankOptions.map(bank => <label key={bank.name} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        {bankOptions.map(bank => <label key={bank.name} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-outline hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="checkbox" className="accent-brand-primary w-5 h-5" checked={selectedBanks.includes(bank.name)} onChange={e => toggleBank(bank.name, e.target.checked)} />
           <span className="text-sm text-brand-text flex-1">{bank.name}</span>
           <span className="text-xs text-brand-muted">{bank.count}</span>
@@ -912,65 +913,47 @@ const CardListing = () => {
     <Navigation />
 
     {/* Hero Search */}
-    <section ref={heroRef} className="hero-card-listing sm-hero-bg pt-24 sm:pt-28 pb-8 sm:pb-12">
-      <div className="section-shell">
-        {/* Mobile & Desktop unified layout */}
-        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8 space-y-2 sm:space-y-3 px-4 hero-card-listing-header">
-          <h1 className="hero-card-listing-title font-serif font-semibold text-brand-ink text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em]">
-            Discover India's Credit&nbsp;Cards
-          </h1>
-        </div>
-
-        <div className="max-w-2xl mx-auto px-4 sm:px-0 hero-card-listing-body">
-          <div className="hero-card-listing-actions flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-brand-muted w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
-              <Input
-                type="text"
-                placeholder="Search by card name..."
-                value={searchQuery}
-                onFocus={() => trackDiscoverSearchBarFocused()}
-                onChange={e => {
-                  setSearchQuery(e.target.value);
-                  trackDiscoverSearchQueryTyped(e.target.value);
-                }}
-                onKeyDown={e => e.key === 'Enter' && handleSearch()}
-                className="hero-card-listing-input pl-10 sm:pl-12 pr-10 sm:pr-12 h-12 sm:h-14 text-sm sm:text-base rounded-md bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 touch-target"
-              />
-              {searchQuery && (
-                <button onClick={() => {
-                  setSearchQuery("");
-                  handleSearch();
-                }} className="absolute right-3 sm:right-4 top-1/2 transform -translate-y-1/2 text-brand-muted hover:text-brand-primary touch-target p-1">
-                  <X className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
-                </button>
-              )}
-            </div>
-            <Button
-              size="lg"
-              className="hero-card-listing-search-btn sm-btn-primary h-12 sm:h-14 w-full sm:w-auto touch-target"
-              onClick={handleSearch}
-            >
-              <span className="hidden xs:inline">Search</span>
-              <Search className="w-4 h-4 xs:hidden" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div ref={heroRef as React.RefObject<HTMLDivElement>}>
+      <PageHero
+        pill="Credit cards"
+        title={<>Find the right <span className="sl-mark">credit card</span></>}
+        lede="Filter by category, fee and network, then check your eligibility before you apply."
+      >
+        <form className="sl-find mt-7" role="search" onSubmit={e => { e.preventDefault(); handleSearch(); }}>
+          <Search aria-hidden />
+          <input
+            type="text"
+            aria-label="Search by card name"
+            placeholder="Search by card name"
+            value={searchQuery}
+            onFocus={() => trackDiscoverSearchBarFocused()}
+            onChange={e => {
+              setSearchQuery(e.target.value);
+              trackDiscoverSearchQueryTyped(e.target.value);
+            }}
+          />
+          {searchQuery && (
+            <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(""); handleSearch(); }} className="grid place-items-center w-11 h-11 text-brand-muted hover:text-brand-primary">
+              <X className="w-5 h-5" />
+            </button>
+          )}
+          <button type="submit" className="sl-btn sl-btn--primary">Search</button>
+        </form>
+      </PageHero>
+    </div>
 
 
     {/* Main Content */}
-    <section className="flex-1 overflow-hidden bg-brand-page border-t border-brand-line">
+    <section className="flex-1 bg-brand-page border-t border-brand-line">
       <div className="section-shell h-full flex flex-col">
         <div className="flex flex-col lg:flex-row gap-8 h-full overflow-visible py-6">
           {/* Desktop Filters Sidebar */}
-          <aside className="hidden lg:block w-72 flex-shrink-0 overflow-y-auto">
-            <div className="bg-white rounded-panel border border-brand-line p-6 sticky top-28">
+          <aside className="hidden lg:block w-72 flex-shrink-0">
+            <div className="bg-white rounded-panel border border-brand-line p-6 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink">Filters</h2>
                 <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs rounded-md text-brand-primary hover:bg-brand-surface">
-                  Clear All
+                  Clear all
                 </Button>
               </div>
               <FilterSidebar />
@@ -989,8 +972,8 @@ const CardListing = () => {
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-brand-accent flex-shrink-0" strokeWidth={1.5} />
                         <div className="text-left">
-                          <h3 className="font-serif font-semibold text-base text-brand-ink">Check Eligibility</h3>
-                          <p className="text-[10px] sm:text-xs text-brand-muted">Quick 3-field check</p>
+                          <h3 className="font-serif font-semibold text-base text-brand-ink">Check eligibility</h3>
+                          <p className="text-[11px] sm:text-xs text-brand-muted">Quick 3-field check</p>
                         </div>
                       </div>
                       <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-brand-accent transition-transform ui-state-open:rotate-180" strokeWidth={1.5} />
@@ -1011,20 +994,20 @@ const CardListing = () => {
                                 pincode: e.target.value.replace(/\D/g, '')
                               }))}
                               onBlur={e => trackEligibilityPincodeFilled(e.target.value)}
-                              className="h-11 text-sm rounded-[8px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                              className="h-11 text-sm rounded-[12px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                             />
                           </div>
                           <div>
                             <Input
                               type="number"
-                              placeholder="Monthly Income"
+                              placeholder="Monthly income"
                               value={eligibility.inhandIncome}
                               onChange={e => setEligibility(prev => ({
                                 ...prev,
                                 inhandIncome: e.target.value
                               }))}
                               onBlur={e => trackEligibilityIncomeFilled(e.target.value)}
-                              className="h-11 text-sm rounded-[8px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                              className="h-11 text-sm rounded-[12px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                             />
                           </div>
                           <div>
@@ -1035,7 +1018,7 @@ const CardListing = () => {
                               }));
                               trackEligibilityEmploymentSelected(value);
                             }}>
-                              <SelectTrigger className="h-11 text-sm rounded-[8px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10">
+                              <SelectTrigger className="h-11 text-sm rounded-[12px] bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10">
                                 <SelectValue placeholder="Employment" />
                               </SelectTrigger>
                               <SelectContent className="bg-white border-brand-line rounded-panel z-50">
@@ -1075,25 +1058,25 @@ const CardListing = () => {
                         pincode: e.target.value.replace(/\D/g, '')
                       }))}
                       onBlur={e => trackEligibilityPincodeFilled(e.target.value)}
-                      className="h-12 rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                      className="h-12 rounded-[12px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-brand-text">Monthly Income (₹)</label>
+                    <label className="text-sm font-medium text-brand-text">Monthly income (₹)</label>
                     <Input
                       type="number"
-                      placeholder="e.g., 50000"
+                      placeholder="e.g. 50,000"
                       value={eligibility.inhandIncome}
                       onChange={e => setEligibility(prev => ({
                         ...prev,
                         inhandIncome: e.target.value
                       }))}
                       onBlur={e => trackEligibilityIncomeFilled(e.target.value)}
-                      className="h-12 rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                      className="h-12 rounded-[12px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-brand-text">Employment Status</label>
+                    <label className="text-sm font-medium text-brand-text">Employment status</label>
                     <Select value={eligibility.empStatus} onValueChange={value => {
                       setEligibility(prev => ({
                         ...prev,
@@ -1101,7 +1084,7 @@ const CardListing = () => {
                       }));
                       trackEligibilityEmploymentSelected(value);
                     }}>
-                      <SelectTrigger className="h-12 rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10">
+                      <SelectTrigger className="h-12 rounded-[12px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-white border-brand-line rounded-panel z-50">
@@ -1117,7 +1100,7 @@ const CardListing = () => {
                     variant={eligibilitySubmitted ? "default" : "default"}
                   >
                     <CheckCircle2 className="w-5 h-5" strokeWidth={1.5} />
-                    {eligibilitySubmitted ? "Eligibility Applied" : "Check Eligibility"}
+                    {eligibilitySubmitted ? "Eligibility applied" : "Check eligibility"}
                   </Button>
                 </div>
               </div>
@@ -1129,7 +1112,7 @@ const CardListing = () => {
               const categoryLabels: Record<string, string> = {
                 'fuel': 'Fuel',
                 'shopping': 'Shopping',
-                'online-food': 'Food Delivery',
+                'online-food': 'Food delivery',
                 'dining': 'Dining',
                 'grocery': 'Grocery',
                 'travel': 'Travel',
@@ -1142,7 +1125,7 @@ const CardListing = () => {
                     <span className="sm-icon-chip flex-shrink-0"><Sparkles className="h-4 w-4 text-brand-accent" strokeWidth={1.5} /></span>
                     <div>
                       <h3 className="font-serif font-semibold text-base text-brand-ink">
-                        Pro Tip: Try our AI Card Genius
+                        Pro tip: Try our AI Card Genius
                       </h3>
                       <p className="text-xs text-brand-text">
                         Exploring {categoryName} cards? See your yearly savings instantly.
@@ -1150,7 +1133,7 @@ const CardListing = () => {
                     </div>
                   </div>
                   <Button onClick={() => setShowGeniusDialog(true)} size="sm" className="sm-btn-primary whitespace-nowrap">
-                    Enter My Spends
+                    Enter my spends
                   </Button>
                 </div>
               </div>;
@@ -1227,7 +1210,7 @@ const CardListing = () => {
                   const categoryLabels: Record<string, string> = {
                     'fuel': 'Fuel',
                     'shopping': 'Shopping',
-                    'online-food': 'Food Delivery',
+                    'online-food': 'Food delivery',
                     'dining': 'Dining',
                     'grocery': 'Grocery',
                     'travel': 'Travel',
@@ -1255,7 +1238,7 @@ const CardListing = () => {
                 </Badge>
               ))}
               {filters.free_cards && <Badge variant="secondary" className="gap-2 rounded-full bg-brand-surface text-brand-primary border border-brand-line font-medium">
-                Lifetime Free
+                Lifetime free
                 <X strokeWidth={1.5} className="w-3 h-3 cursor-pointer" onClick={() => handleFilterChange('free_cards', false)} />
               </Badge>}
               {filters.annualFees && !filters.free_cards && <Badge variant="secondary" className="gap-2 rounded-full bg-brand-surface text-brand-primary border border-brand-line font-medium">
@@ -1268,7 +1251,7 @@ const CardListing = () => {
               </Badge>}
               {eligibilitySubmitted && <Badge variant="secondary" className="gap-2 rounded-full bg-brand-surface text-brand-primary border border-brand-line font-medium">
                 <CheckCircle2 className="w-3 h-3" />
-                Eligibility Applied
+                Eligibility applied
                 <X strokeWidth={1.5} className="w-3 h-3 cursor-pointer" onClick={async () => {
                   setEligibilitySubmitted(false);
                   setEligibility({
@@ -1282,7 +1265,7 @@ const CardListing = () => {
               </Badge>}
               {geniusSpendingData && <Badge variant="secondary" className="gap-2 rounded-full bg-brand-surface text-brand-primary border border-brand-line font-medium">
                 <Sparkles className="w-3 h-3" />
-                Category Genius Applied
+                Category Genius applied
                 <X strokeWidth={1.5} className="w-3 h-3 cursor-pointer" onClick={() => {
                   setGeniusSpendingData(null);
                   setCardSavings({});
@@ -1292,17 +1275,17 @@ const CardListing = () => {
             </div>}
 
             {/* Cards Grid - Scrollable */}
-            <div ref={cardsRef} className="flex-1 overflow-y-auto px-1">
+            <div ref={cardsRef} className="flex-1">
               {loading ? <div className="text-center py-16">
                 <div className="inline-block w-10 h-10 sm:w-12 sm:h-12 border-4 border-brand-primary border-t-transparent rounded-full animate-spin"></div>
-                <p className="mt-4 sm:mt-6 text-sm sm:text-base text-brand-text">Loading your perfect cards...</p>
+                <p className="mt-4 sm:mt-6 text-sm sm:text-base text-brand-text">Loading cards...</p>
               </div> : filteredCards.length === 0 ? <div className="text-center py-16 px-4">
                 <p className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-4">No cards found matching your criteria</p>
                 <Button variant="outline" className="sm-btn-secondary mt-4 touch-target" onClick={clearFilters}>
-                  Clear All Filters
+                  Clear all filters
                 </Button>
               </div> : <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 pb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 pb-6">
                   {filteredCards.slice(0, displayCount).map((card, index) => <div key={card.id || index} className="card-item sm-card sm-card-hover overflow-hidden transition-colors flex flex-col h-full">
                     <div className="card-image-container relative h-40 sm:h-44 md:h-48 bg-brand-surface flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {/* Compare Toggle Icon - Top Right */}
@@ -1325,12 +1308,12 @@ const CardListing = () => {
                         if (saving === 0) {
                           return <div className="absolute top-3 left-3 bg-white text-brand-muted border border-brand-line px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold z-10">
                             <Sparkles className="w-4 h-4" strokeWidth={1.5} />
-                            ₹0 Savings/yr
+                            ₹0 savings a year
                           </div>;
                         }
                         return <div className="absolute top-3 left-3 bg-white text-brand-ink border border-brand-positive px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold z-10">
                           <Sparkles className="w-4 h-4 text-brand-positive" strokeWidth={1.5} />
-                          Save ₹{saving.toLocaleString()}/yr
+                          Save ₹{saving.toLocaleString('en-IN')} a year
                         </div>;
                       })()}
 
@@ -1377,7 +1360,7 @@ const CardListing = () => {
                                 {network === 'AmericanExpress' ? 'Amex' : network}
                               </Badge>
                             ))
-                          : <Badge variant="outline" className="text-xs rounded-full border-brand-line text-brand-ink font-medium">Credit Card</Badge>
+                          : <Badge variant="outline" className="text-xs rounded-full border-brand-line text-brand-ink font-medium">Credit card</Badge>
                         }
                         {card.banks?.name && (
                           <span className="text-xs text-brand-muted">
@@ -1415,7 +1398,7 @@ const CardListing = () => {
                       </div>
 
                       <div className="flex flex-col md:flex-row gap-2 mt-auto">
-                        <Link to={`/cards/${getCardAlias(card) || card.id}`} className={isApplyDisabled(card) ? "w-full" : "flex-1 md:w-1/2 w-full"} onClick={() => {
+                        <Link to={`/cards/${getCardAlias(card) || card.id}`} className={isApplyDisabled(card) ? "w-full" : "md:flex-1 w-full"} onClick={() => {
                           analytics.trackCardAction('View Details', card.name);
                           trackCardDetailsClicked(getCardAlias(card) || card.seo_card_alias, card.name, index);
                           trackCardClicked(getCardAlias(card) || card.seo_card_alias, card.name, card.banks?.name, index);
@@ -1425,8 +1408,8 @@ const CardListing = () => {
                           </Button>
                         </Link>
                         {!isApplyDisabled(card) && (
-                          <Button className="sm-btn-primary flex-1 h-11 md:h-10 md:w-1/2 w-full" onClick={() => handleApplyClick(card)}>
-                            Apply&nbsp;Now
+                          <Button className="sm-btn-primary md:flex-1 h-11 md:h-10 w-full" onClick={() => handleApplyClick(card)}>
+                            Apply&nbsp;now
                           </Button>
                         )}
                       </div>
@@ -1447,7 +1430,7 @@ const CardListing = () => {
                       <div className="inline-block w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin mr-2"></div>
                       <span className="text-sm sm:text-base">Loading...</span>
                     </> : <>
-                      <span className="text-sm sm:text-base">Load More Cards</span>
+                      <span className="text-sm sm:text-base">Load more cards</span>
                       <span className="ml-2 text-xs sm:text-sm opacity-70">({filteredCards.length - displayCount} remaining)</span>
                     </>}
                   </Button>
@@ -1461,11 +1444,11 @@ const CardListing = () => {
 
     {/* Sticky Eligibility Bar (Top) - Shows on scroll */}
     {showStickyEligibility && !eligibilitySubmitted && (
-      <div className="lg:hidden fixed top-14 left-0 right-0 z-40 bg-white border-b border-brand-line animate-in slide-in-from-top duration-300">
+      <div className="lg:hidden fixed top-20 left-0 right-0 z-40 bg-white border-b border-brand-line animate-in slide-in-from-top duration-300">
         <div className="px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
-            <span className="text-xs font-semibold text-brand-ink">Check Eligibility</span>
+            <span className="text-xs font-semibold text-brand-ink">Check eligibility</span>
           </div>
           <Button
             size="sm"
@@ -1475,7 +1458,7 @@ const CardListing = () => {
             }}
             className="sm-btn-primary h-8 !px-4 !py-0"
           >
-            Quick Check
+            Quick check
           </Button>
         </div>
       </div>
@@ -1492,7 +1475,7 @@ const CardListing = () => {
           <Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform" strokeWidth={1.5} />
           <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full animate-pulse" />
         </div>
-        <span className="font-semibold text-sm whitespace-nowrap">Try Genius</span>
+        <span className="font-semibold text-sm whitespace-nowrap">Try genius</span>
       </button>
     )}
 
@@ -1525,7 +1508,7 @@ const CardListing = () => {
                 }}
                 className="text-brand-primary font-semibold text-sm h-11 px-1"
               >
-                View Compare
+                View compare
               </button>
             </>
           )}

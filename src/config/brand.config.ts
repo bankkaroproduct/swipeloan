@@ -13,8 +13,9 @@ export interface BrandConfig {
   email: string;
   phone: string;
   contactUrl: string;
+  /** The partner's main website; loans, policies and company pages live there. */
+  siteUrl: string;
   analyticsId: string;
-  headerBgColor: string;
   colors: {
     primaryHue: string;
     primarySaturation: string;
@@ -26,23 +27,23 @@ export interface BrandConfig {
 }
 
 export const brandConfig: BrandConfig = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'Fixerra',
-  tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Find Your Perfect Credit Card',
-  // Official lockup (icon + wordmark) from fixerra.in, resized only. Swap for an SVG when Fixerra supplies one.
-  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/fixerra-logo.png',
-  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/favicon.ico',
-  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@fixerra.in',
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'SwipeLoan',
+  tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Find a credit card that fits how you spend',
+  // Official lockup (icon + wordmark) from swipeloan.in. Swap for an SVG when SwipeLoan supplies one.
+  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/swipeloan-logo.png',
+  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/swipeloan-icon.png',
+  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'info@swipeloan.in',
   phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '',
-  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.fixerra.in',
+  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://swipeloan.in/swipe-loan-customer-care-number/',
+  siteUrl: (process.env.NEXT_PUBLIC_BRAND_SITE_URL || 'https://swipeloan.in').replace(/\/$/, ''),
   analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--brand-page))',
   colors: {
-    primaryHue: process.env.NEXT_PUBLIC_PRIMARY_HUE || '165',
-    primarySaturation: process.env.NEXT_PUBLIC_PRIMARY_SAT || '63%',
-    primaryLightness: process.env.NEXT_PUBLIC_PRIMARY_LIGHT || '20%',
-    secondaryHue: process.env.NEXT_PUBLIC_SECONDARY_HUE || '163',
-    secondarySaturation: process.env.NEXT_PUBLIC_SECONDARY_SAT || '94%',
-    secondaryLightness: process.env.NEXT_PUBLIC_SECONDARY_LIGHT || '24%',
+    primaryHue: process.env.NEXT_PUBLIC_PRIMARY_HUE || '155',
+    primarySaturation: process.env.NEXT_PUBLIC_PRIMARY_SAT || '64%',
+    primaryLightness: process.env.NEXT_PUBLIC_PRIMARY_LIGHT || '30%',
+    secondaryHue: process.env.NEXT_PUBLIC_SECONDARY_HUE || '173',
+    secondarySaturation: process.env.NEXT_PUBLIC_SECONDARY_SAT || '70%',
+    secondaryLightness: process.env.NEXT_PUBLIC_SECONDARY_LIGHT || '30%',
   }
 };
 

@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
+import "./swipeloan.css";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/Analytics";
 import { brandConfig } from "@/config/brand.config";
 import { SEOTags } from "@/components/SEOTags";
 
-const archivo = Archivo({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
-    variable: "--font-sans",
-});
+// The two typefaces used on swipeloan.in
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
     title: `${brandConfig.name} - ${brandConfig.tagline}`,
@@ -31,7 +30,7 @@ export default function RootLayout({
 }>) {
     return (
         // Font variables sit on <html> so the :root --sm-font-* tokens can resolve them
-        <html lang="en" className={archivo.variable}>
+        <html lang="en" className={`${figtree.variable} ${bricolage.variable}`}>
             <body className="font-sans">
                 <SEOTags />
                 <Analytics />

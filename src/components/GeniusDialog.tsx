@@ -189,7 +189,7 @@ export default function GeniusDialog({
   const categoryLabels: Record<string, string> = {
     'fuel': 'Fuel',
     'shopping': 'Shopping',
-    'online-food': 'Food Delivery',
+    'online-food': 'Food delivery',
     'dining': 'Dining',
     'grocery': 'Grocery',
     'travel': 'Travel',

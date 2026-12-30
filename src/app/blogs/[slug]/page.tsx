@@ -1,3 +1,5 @@
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import { brandConfig } from "@/config/brand.config";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seoUtils";
@@ -43,5 +45,13 @@ export default async function BlogSlugPage({ params }: Props) {
     notFound();
   }
 
-  return <BlogsPostView slug={slug} />;
+  return (
+    <>
+      <Navigation />
+      <div className="pt-20">
+        <BlogsPostView slug={slug} />
+      </div>
+      <Footer />
+    </>
+  );
 }

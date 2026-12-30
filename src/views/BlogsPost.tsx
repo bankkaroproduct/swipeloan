@@ -41,12 +41,12 @@ const BlogsPost = ({ slug }: Props) => {
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           navigator.clipboard.writeText(shareUrl);
-          toast.success("Link copied to clipboard!");
+          toast.success("Link copied to clipboard");
         }
       }
     } else {
       navigator.clipboard.writeText(shareUrl);
-      toast.success("Link copied to clipboard!");
+      toast.success("Link copied to clipboard");
     }
   };
 
@@ -56,7 +56,7 @@ const BlogsPost = ({ slug }: Props) => {
         <div className="text-center">
           <h1 className="font-serif font-semibold text-3xl sm:text-4xl mb-4 text-brand-ink">Article not found</h1>
           <Button onClick={() => router.push("/blogs")} size="lg">
-            Back to Blog
+            Back to blog
           </Button>
         </div>
       </div>
@@ -128,7 +128,7 @@ const BlogsPost = ({ slug }: Props) => {
         listItems.push(
           <li key={`li-${index}`} className="flex gap-3 items-start">
             <CheckCircle2 className="w-5 h-5 text-brand-accent flex-shrink-0 mt-0.5" strokeWidth={1.5} />
-            <span className="text-[15px] sm:text-base leading-[1.8] text-brand-text">{trimmed.slice(2)}</span>
+            <span className="text-sm sm:text-base leading-[1.8] text-brand-text">{trimmed.slice(2)}</span>
           </li>
         );
       } else if (/^\d+\./.test(trimmed)) {
@@ -139,7 +139,7 @@ const BlogsPost = ({ slug }: Props) => {
             <div className="flex-shrink-0 w-6 h-6 rounded-full bg-brand-surface flex items-center justify-center mt-0.5">
               <span className="text-xs font-semibold text-brand-accent">{listItems.length + 1}</span>
             </div>
-            <span className="text-[15px] sm:text-base leading-[1.8] text-brand-text">{content}</span>
+            <span className="text-sm sm:text-base leading-[1.8] text-brand-text">{content}</span>
           </li>
         );
       } else if (trimmed.startsWith("|")) {
@@ -156,7 +156,7 @@ const BlogsPost = ({ slug }: Props) => {
         flushList();
         const parts = trimmed.split("**");
         elements.push(
-          <p key={`p-${index}`} className="mb-5 text-[15px] sm:text-base leading-[1.8] text-brand-text">
+          <p key={`p-${index}`} className="mb-5 text-sm sm:text-base leading-[1.8] text-brand-text">
             {parts.map((part, i) =>
               i % 2 === 0 ? part : <strong key={i} className="font-semibold text-brand-ink">{part}</strong>
             )}
@@ -165,7 +165,7 @@ const BlogsPost = ({ slug }: Props) => {
       } else if (trimmed) {
         flushList();
         elements.push(
-          <p key={`p-${index}`} className="mb-5 text-[15px] sm:text-base leading-[1.8] text-brand-text">
+          <p key={`p-${index}`} className="mb-5 text-sm sm:text-base leading-[1.8] text-brand-text">
             {trimmed}
           </p>
         );
@@ -189,7 +189,7 @@ const BlogsPost = ({ slug }: Props) => {
           className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 text-brand-ink bg-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border border-brand-line hover:bg-brand-surface touch-target transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 text-brand-primary group-hover:-translate-x-0.5 transition-transform" strokeWidth={1.5} />
-          <span className="text-sm font-medium">All Articles</span>
+          <span className="text-sm font-medium">All articles</span>
         </button>
       </div>
 
@@ -244,7 +244,7 @@ const BlogsPost = ({ slug }: Props) => {
         <div className="mt-10 p-5 sm:p-6 bg-white rounded-panel border border-brand-line">
           <p className="sm-eyebrow mb-2">Written by</p>
           <p className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-1">{blog.author}</p>
-          <p className="text-sm text-brand-muted">Financial Content Specialist</p>
+          <p className="text-sm text-brand-muted">Financial content specialist</p>
         </div>
 
         {/* Back button */}
@@ -255,7 +255,7 @@ const BlogsPost = ({ slug }: Props) => {
             className="w-full sm:w-auto sm:min-w-[240px] group"
           >
             <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" strokeWidth={1.5} />
-            All Articles
+            All articles
           </Button>
         </div>
       </article>
@@ -264,7 +264,7 @@ const BlogsPost = ({ slug }: Props) => {
       {related.length > 0 && (
         <section className="bg-white border-t border-brand-line py-12 sm:py-16">
           <div className="max-w-5xl mx-auto px-5 sm:px-6 md:px-8">
-            <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink mb-8">More Articles</h2>
+            <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink mb-8">More articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {related.map((rel) => (
                 <div

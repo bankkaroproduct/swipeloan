@@ -174,13 +174,13 @@ export default function EligibilityResultDialog({
               </DialogTitle>
             </div>
             <DialogDescription className="text-sm text-brand-text">
-              You meet the initial eligibility criteria for this card. Click Apply to proceed.
+              You meet the initial eligibility criteria for this card. Click "Apply now" to continue.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 my-4">
             <div className="bg-white border border-brand-line rounded-panel p-4">
-              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">Matched Criteria</h3>
+              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">Matched criteria</h3>
               <div className="space-y-2">
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-brand-accent mt-0.5 flex-shrink-0" strokeWidth={1.5} />
@@ -210,7 +210,7 @@ export default function EligibilityResultDialog({
               className="w-full"
               size="lg"
             >
-              Apply Now
+              Apply now
               <ExternalLink className="ml-2 w-4 h-4" strokeWidth={1.5} />
             </Button>
             <div className="flex gap-3">
@@ -219,7 +219,7 @@ export default function EligibilityResultDialog({
                 onClick={handleViewAlternatives}
                 className="flex-1"
               >
-                View Alternatives
+                View alternatives
               </Button>
               <Button
                 variant="outline"
@@ -256,7 +256,7 @@ export default function EligibilityResultDialog({
 
           <div className="space-y-4 my-4">
             <div className="bg-white border border-brand-line rounded-panel p-4">
-              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">What You Can Do</h3>
+              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">What you can do</h3>
               <div className="space-y-2">
                 <div className="flex items-start gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 flex-shrink-0" />
@@ -286,7 +286,7 @@ export default function EligibilityResultDialog({
               className="w-full"
               size="lg"
             >
-              See Recommended Cards
+              See recommended cards
             </Button>
             <div className="flex gap-3">
               <Button

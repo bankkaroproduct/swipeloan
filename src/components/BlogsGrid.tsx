@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Calendar, Clock, ArrowRight, Search } from "lucide-react";
+import { Link } from "@/components/Link";
 import { blogs } from "@/data/blogs";
 
 const CATEGORIES = ["All", "Savings Tips", "Travel Rewards", "Credit Building", "Card Comparisons", "Financial Education"];
@@ -26,34 +27,19 @@ const BlogsGrid = () => {
   const [featured, ...rest] = filtered;
 
   return (
-    <div className="container py-10 sm:py-14">
+    <div className="section-shell py-10 sm:py-12">
       {/* Search and filter bar */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-8">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" strokeWidth={1.5} />
-          <input
-            type="text"
-            placeholder="Search articles..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-11 pl-9 pr-4 rounded-[8px] border border-brand-line-strong bg-white text-sm text-brand-ink placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
-          />
-        </div>
-
-        <div className="flex gap-2 flex-wrap">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
+        <div className="flex gap-2.5 flex-wrap">
           {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
-                selectedCategory === cat
-                  ? "bg-brand-primary text-white border border-brand-primary"
-                  : "bg-white text-brand-text border border-brand-line hover:bg-brand-surface"
-              }`}
-            >
-              {cat}
+            <button key={cat} type="button" aria-pressed={selectedCategory === cat} onClick={() => setSelectedCategory(cat)} className="sl-pill">
+              {cat === "All" ? "All topics" : cat.charAt(0) + cat.slice(1).toLowerCase()}
             </button>
           ))}
+        </div>
+        <div className="sl-find !mx-0 w-full lg:w-[340px] flex-shrink-0">
+          <Search aria-hidden />
+          <input type="search" aria-label="Search articles" placeholder="Search articles" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         </div>
       </div>
 
@@ -64,7 +50,7 @@ const BlogsGrid = () => {
         </div>
       )}
 
-      {/* Featured article */}
+      {/* Latest guide */}
       {featured && (
         <div
           onClick={() => router.push(`/blogs/${featured.slug}`)}
@@ -83,7 +69,7 @@ const BlogsGrid = () => {
 
           <div className="p-6 sm:p-8 flex flex-col justify-center">
             <div className="inline-flex items-center gap-1.5 sm-eyebrow mb-3">
-              Featured Article
+              Latest guide
             </div>
             <h2 className="font-serif font-semibold text-xl sm:text-2xl lg:text-3xl text-brand-ink mb-3 group-hover:text-brand-primary transition-colors leading-tight">
               {featured.title}
@@ -112,7 +98,7 @@ const BlogsGrid = () => {
             </div>
 
             <div className="flex items-center gap-2 text-brand-primary font-semibold text-sm group-hover:gap-3 transition-all">
-              Read Article
+              Read article
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </div>
           </div>
@@ -121,53 +107,23 @@ const BlogsGrid = () => {
 
       {/* Article grid */}
       {rest.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="sl-blog__grid">
           {rest.map((blog) => (
-            <div
-              key={blog.id}
-              onClick={() => router.push(`/blogs/${blog.slug}`)}
-              className="group sm-card sm-card-hover overflow-hidden cursor-pointer flex flex-col"
-            >
-              <div className="relative h-48 overflow-hidden flex-shrink-0">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-3 left-3 sm-chip bg-white">
-                  {blog.category}
-                </span>
-              </div>
-
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center gap-3 text-xs text-brand-muted mb-3">
-                  <div className="flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    <span>{blog.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    <span>{blog.readTime}</span>
-                  </div>
-                </div>
-
-                <h3 className="font-serif font-semibold text-xl text-brand-ink group-hover:text-brand-primary transition-colors mb-2 leading-snug line-clamp-2 flex-1">
-                  {blog.title}
-                </h3>
-
-                <p className="text-sm text-brand-text line-clamp-2 leading-relaxed mb-4">
-                  {blog.excerpt}
+            <article key={blog.id} className="sl-blog__card">
+              <Link to={`/blogs/${blog.slug}`} className="sl-blog__media" tabIndex={-1} aria-hidden>
+                <img src={blog.image} alt="" loading="lazy" />
+              </Link>
+              <div className="sl-blog__body">
+                <span className="sm-chip self-start mb-3">{blog.category}</span>
+                <h3><Link to={`/blogs/${blog.slug}`}>{blog.title}</Link></h3>
+                <p className="sl-blog__meta">
+                  <span><Calendar aria-hidden />{blog.date}</span>
+                  <span><Clock aria-hidden />{blog.readTime}</span>
                 </p>
-
-                <div className="flex items-center justify-between pt-3 border-t border-brand-line mt-auto">
-                  <span className="text-xs font-semibold text-brand-ink">{blog.author}</span>
-                  <div className="flex items-center gap-1 text-brand-primary text-xs font-semibold group-hover:gap-1.5 transition-all">
-                    Read
-                    <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
-                  </div>
-                </div>
+                <p className="sl-blog__excerpt line-clamp-3">{blog.excerpt}</p>
+                <Link to={`/blogs/${blog.slug}`} className="sl-blog__more" aria-label={`Read more: ${blog.title}`}>Read more <ArrowRight aria-hidden /></Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}

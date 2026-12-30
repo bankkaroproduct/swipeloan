@@ -99,7 +99,7 @@ export const SpendingInput = ({
           onFocus={handleFocus}
           onBlur={handleBlur}
           className={cn(
-            "w-full pr-3 sm:pr-4 py-3 sm:py-4 text-xl sm:text-2xl font-serif font-semibold text-brand-ink border border-brand-line-strong rounded-[8px] focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all duration-300 touch-target",
+            "w-full pr-3 sm:pr-4 py-3 sm:py-4 text-xl sm:text-2xl font-serif font-semibold text-brand-ink border border-brand-line-strong rounded-[12px] focus:outline-none focus:border-brand-outline focus:ring-2 focus:ring-brand-primary/10 transition-all duration-300 touch-target",
             (showRupee && showCurrency) ? "pl-10 sm:pl-12" : "pl-3 sm:pl-4"
           )}
           placeholder="0"

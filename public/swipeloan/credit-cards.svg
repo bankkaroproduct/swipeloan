@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img"><title>Credit cards with a chip and contactless waves</title><style>
+[class]{transform-box:fill-box;transform-origin:center}
+.f{animation:f 5s ease-in-out 2.5s infinite}.f2{animation:f 6s ease-in-out 0.5s infinite}.f3{animation:f 4.5s ease-in-out 1.5s infinite}
+.o{transform-origin:320px 280px;transform-box:view-box;animation:o 36s linear 2.5s infinite}
+.p{animation:p 2.6s ease-in-out 2.5s infinite}.p1{animation-delay:3.15s}.p2{animation-delay:3.8s}.p3{animation-delay:4.45s}
+.b{animation:b 2.4s ease-in-out 2.5s infinite}.b1{animation-delay:3.3s}.b2{animation-delay:4.1s}
+.r{animation:r 3.6s ease-in 2.5s infinite}.r1{animation-delay:3.7s}.r2{animation-delay:4.9s}
+.d{stroke-dasharray:1000;animation:d 5s ease-in-out 2.5s infinite}
+.s{animation:s 3s ease-in-out 2.5s infinite}.sf{transform-origin:50% 0;animation:s 2.6s ease-in-out 2.5s infinite}
+.g{transform-origin:50% 100%;animation:g 3.6s ease-in-out 2.5s infinite}.g1{animation-delay:2.8s}.g2{animation-delay:3.1s}.g3{animation-delay:3.4s}
+.w{animation:w 4s cubic-bezier(.4,0,.2,1) 2.5s infinite}.w1{animation-delay:3.1s}.w2{animation-delay:3.7s}
+.t{transform-origin:50% 100%;animation:t 8s linear 2.5s infinite}
+.x{animation:x 4.5s ease-in-out 2.5s infinite}
+.fl{transform-origin:50% 0;animation:fl .35s ease-in-out 2.5s infinite alternate}
+.c{animation:c 12s ease-in-out 2.5s infinite alternate}
+.fa{stroke-dasharray:8 10;animation:fa 1.4s linear 2.5s infinite}
+.sw{animation:sw 4s ease-in-out 2.5s infinite}
+.y{animation:y 1.2s ease-in-out 2.5s infinite alternate}
+@keyframes f{0%,100%{transform:translateY(-7px)}50%{transform:translateY(9px)}}
+@keyframes o{to{transform:rotate(360deg)}}
+@keyframes p{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes r{0%{transform:translateY(40px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-130px);opacity:0}}
+@keyframes d{0%{stroke-dashoffset:1000}60%,100%{stroke-dashoffset:0}}
+@keyframes s{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes g{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+@keyframes w{0%,8%{transform:translateY(46px);opacity:0}24%,76%{transform:none;opacity:1}92%,100%{transform:translateY(-14px);opacity:0}}
+@keyframes t{to{transform:rotate(360deg)}}
+@keyframes x{0%,20%{transform:translateX(-340px)}70%,100%{transform:translateX(340px)}}
+@keyframes fl{from{transform:scaleY(.72)}to{transform:scaleY(1.12)}}
+@keyframes c{from{transform:translateX(-22px)}to{transform:translateX(26px)}}
+@keyframes fa{to{stroke-dashoffset:-18}}
+@keyframes sw{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-12deg)}94%{transform:rotate(12deg)}97%{transform:rotate(-8deg)}}
+@keyframes y{from{transform:translate(0,0)}to{transform:translate(70px,6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs>
+<radialGradient id="bg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#CFE7D8" stop-opacity=".95"/><stop offset=".72" stop-color="#DDEFE4" stop-opacity=".55"/><stop offset="1" stop-color="#E8F4EC" stop-opacity="0"/></radialGradient>
+<linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ABB64"/><stop offset=".5" stop-color="#5FB68A"/><stop offset="1" stop-color="#4B9E9F"/></linearGradient>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F8A5C"/><stop offset="1" stop-color="#1C5B3B"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CB3B4"/><stop offset="1" stop-color="#2F7F80"/></linearGradient>
+<linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4A62"/><stop offset="1" stop-color="#1F2A3B"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5D98B"/><stop offset=".55" stop-color="#E0B44F"/><stop offset="1" stop-color="#B98A2C"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5C40"/><stop offset=".55" stop-color="#123F2B"/><stop offset="1" stop-color="#0A2A1C"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F1F7F3"/></linearGradient>
+</defs>
+<circle cx="320" cy="280" r="262" fill="url(#bg)"/>
+<g class="o"><circle cx="320" cy="280" r="240" fill="none" stroke="#5FB68A" stroke-width="2" stroke-dasharray="3 13" stroke-linecap="round" opacity=".6"/><circle cx="560" cy="280" r="7" fill="#7ABB64"/><circle cx="80" cy="280" r="5" fill="#4B9E9F"/><circle cx="320" cy="40" r="4" fill="#5FB68A"/></g>
+<ellipse cx="320" cy="500" rx="200" ry="16" fill="#1C5B3B" opacity=".12"/>
+<g transform="rotate(-20 320 280) translate(150 110)"><g class="f2"><rect x="4" y="12" width="352" height="214" rx="24" fill="#1C4A33" opacity=".18"/><rect width="360" height="220" rx="24" fill="url(#teal)"/></g></g>
+<g transform="rotate(-7 320 280) translate(145 160)"><g class="f3"><rect x="4" y="12" width="352" height="214" rx="24" fill="#1C4A33" opacity=".18"/><rect width="360" height="220" rx="24" fill="url(#gold)"/></g></g>
+<g transform="rotate(6 320 280) translate(135 205)"><g class="f"><rect x="4" y="12" width="352" height="214" rx="24" fill="#1C4A33" opacity=".18"/><rect width="360" height="220" rx="24" fill="url(#card)"/>
+<clipPath id="cl"><rect width="360" height="220" rx="24"/></clipPath><g clip-path="url(#cl)"><path class="x" d="M120 0h60l-90 220H30Z" fill="#fff" opacity=".14"/></g>
+<text x="26" y="44" font-family="Bricolage Grotesque,Poppins,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">SwipeLoan</text>
+<rect x="26" y="72" width="54" height="42" rx="8" fill="url(#gold)"/><path d="M26 92h54M44 72v42M62 72v42" stroke="#8A6417" stroke-width="1.5" opacity=".6"/>
+<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path class="b" d="M300 40q8 12 0 24"/><path class="b b1" d="M312 32q14 20 0 40"/><path class="b b2" d="M324 24q20 28 0 56"/></g>
+<g fill="#fff" opacity=".85"><rect x="26" y="140" width="60" height="11" rx="5.5"/><rect x="102" y="140" width="60" height="11" rx="5.5"/><rect x="178" y="140" width="60" height="11" rx="5.5"/><rect x="254" y="140" width="60" height="11" rx="5.5"/></g>
+<rect x="26" y="176" width="110" height="9" rx="4.5" fill="#fff" opacity=".5"/><circle cx="296" cy="178" r="20" fill="url(#gold)"/><circle cx="322" cy="178" r="20" fill="#fff" opacity=".55"/></g></g>
+<g transform="translate(54 74)"><g class="f3"><rect x="3" y="11" width="66" height="72" rx="20.160000000000004" fill="#1C4A33" opacity=".1"/><rect x="0" y="0" width="72" height="72" rx="20.160000000000004" fill="url(#paper)" stroke="#DDE7E0" stroke-width="1.5"/><rect x="10.080000000000002" y="10.080000000000002" width="51.839999999999996" height="51.839999999999996" rx="14.4" fill="#E8F4EC"/><svg x="17.28" y="17.28" width="37.44" height="37.44" viewBox="0 0 24 24" fill="none" stroke="#B98A2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.5 5.2 5.5.8-4 4 1 5.7-5-2.7-5 2.7 1-5.7-4-4 5.5-.8L12 4Z"/></svg></g></g><g transform="translate(524 114)"><g class="f2"><rect x="3" y="11" width="66" height="72" rx="20.160000000000004" fill="#1C4A33" opacity=".1"/><rect x="0" y="0" width="72" height="72" rx="20.160000000000004" fill="url(#paper)" stroke="#DDE7E0" stroke-width="1.5"/><rect x="10.080000000000002" y="10.080000000000002" width="51.839999999999996" height="51.839999999999996" rx="14.4" fill="#E8F4EC"/><svg x="17.28" y="17.28" width="37.44" height="37.44" viewBox="0 0 24 24" fill="none" stroke="#4B9E9F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></g></g><g transform="translate(528 422)"><g class="f"><circle cx="28" cy="28" r="28" fill="url(#gold)"/><circle cx="28" cy="28" r="21.28" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="28" y="38.64" text-anchor="middle" font-family="Bricolage Grotesque,Poppins,Segoe UI,Arial,sans-serif" font-size="30.800000000000004" font-weight="700" fill="#8A6417">₹</text></g></g><path class="b" d="M330 46C331.5 56 334 58.5 344 60 334 61.5 331.5 64 330 74 328.5 64 326 61.5 316 60 326 58.5 328.5 56 330 46Z" fill="#5FB68A"/><path class="b b1" d="M90 448.8C91.2 456.8 93.2 458.8 101.2 460 93.2 461.2 91.2 463.2 90 471.2 88.8 463.2 86.8 461.2 78.8 460 86.8 458.8 88.8 456.8 90 448.8Z" fill="#5FB68A"/></svg>

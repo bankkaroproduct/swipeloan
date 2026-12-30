@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import PageHero from "@/components/PageHero";
 import { analytics } from "@/services/analytics";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, Utensils, Fuel, Plane, Coffee, ShoppingCart, CreditCard, ChevronDown, TrendingUp, Sparkles, Loader2 } from "lucide-react";
@@ -58,7 +59,17 @@ interface CategoryConfig {
   color: string;
   questions: CategoryQuestion[];
 }
-const creditCardFacts = ["💳 The first credit card was introduced in 1950 by Diners Club!", "🌟 Cashback rewards can save you thousands annually if used smartly", "✈️ Travel cards can get you free flights worth lakhs every year", "🛡️ Credit cards offer better fraud protection than debit cards", "💰 Premium cards often pay for themselves through benefits alone", "🎁 Welcome bonuses can be worth ₹10,000+ on premium cards", "⚡ Using 30% or less of your credit limit boosts your credit score", "🏨 Hotel cards can save you up to 50% on premium stays", "🍽️ Dining cards offer up to 20% savings on restaurant bills", "⛽ Fuel surcharge waivers can save ₹4,000+ annually", "📱 Contactless payments are 10x faster than cash transactions", "🎯 Category-specific cards can give 5-10% returns on spending", "💎 Airport lounge access saves ₹2,000+ per visit", "🔒 EMI conversions at 0% interest can save huge amounts", "🎊 Milestone benefits reward you for regular spending", "🌐 International cards save 3-5% on forex markup fees", "⭐ Co-branded cards offer exclusive brand discounts up to 30%", "🎪 Entertainment cards get you buy-1-get-1 movie tickets", "💡 Smart card users save an average of ₹50,000+ yearly", "🚀 The right card can turn everyday spending into wealth!"];
+// General tips only: no statistics or savings claims without proof on file (guardrails section 10)
+const creditCardFacts = [
+  "Reward rates often differ by category, so one card rarely suits every spend.",
+  "Lifetime free means no joining or annual fee. Interest and late fees can still apply.",
+  "Many annual fees are waived once you cross a yearly spend set by the bank.",
+  "Paying the full amount due by the due date avoids interest on purchases.",
+  "Lounge access can depend on how much you spent in the previous quarter.",
+  "Reward points can be worth different amounts depending on how you redeem them.",
+  "Applying for many cards at once can lower your credit score.",
+  "Fuel and rent spends are often excluded from rewards. Check the exclusions list.",
+];
 const categories: CategoryConfig[] = [{
   id: 'shopping',
   name: 'Shopping',
@@ -95,7 +106,7 @@ const categories: CategoryConfig[] = [{
   }]
 }, {
   id: 'bills',
-  name: 'Paying Bills',
+  name: 'Paying bills',
   icon: CreditCard,
   color: 'text-brand-accent',
   questions: [{
@@ -135,7 +146,7 @@ const categories: CategoryConfig[] = [{
   }]
 }, {
   id: 'travel',
-  name: 'Flight & Hotel',
+  name: 'Flight & hotel',
   icon: Plane,
   color: 'text-brand-accent',
   questions: [{
@@ -175,7 +186,7 @@ const categories: CategoryConfig[] = [{
   }]
 }, {
   id: 'food_delivery',
-  name: 'Food Delivery',
+  name: 'Food delivery',
   icon: Coffee,
   color: 'text-brand-accent',
   questions: [{
@@ -201,7 +212,7 @@ const categories: CategoryConfig[] = [{
   }]
 }, {
   id: 'dining',
-  name: 'Dining Out',
+  name: 'Dining out',
   icon: Utensils,
   color: 'text-brand-accent',
   questions: [{
@@ -520,19 +531,14 @@ useEffect(() => {
       handleViewDetails(card);
     }
   };
-  return <><section className="pt-28 sm:pt-32 pb-12 sm:pb-20 bg-brand-page">
+  return <>
+    <PageHero
+      pill="Card tools"
+      title={<>The top cards for <span className="sl-mark">one category</span></>}
+      lede="Pick where you spend, answer a few questions, and see three cards ranked by estimated yearly savings."
+    />
+    <section className="pt-10 pb-12 sm:pb-20 bg-brand-page">
     <div className="section-shell">
-      {/* Header - Always visible */}
-      <div className="text-center mb-8 sm:mb-12">
-
-        <h2 className="text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] font-serif font-semibold text-brand-ink mb-3 sm:mb-4 px-4">
-          Find Best Cards by Category
-        </h2>
-        <p className="text-base sm:text-lg text-brand-text max-w-2xl mx-auto px-4">
-          Tell us where you spend, and we'll find the best credit card for you in 30 seconds
-        </p>
-      </div>
-
       {/* Category Selection - Always visible */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 mb-8 sm:mb-12">
         {categories.map(category => <button key={category.id} onClick={() => handleCategorySelect(category.id)} className={`sm-card sm-card-hover p-4 sm:p-6 transition-all text-center group relative overflow-hidden touch-target ${selectedCategory === category.id ? 'border-brand-primary bg-brand-surface' : ''}`}>
@@ -547,11 +553,11 @@ useEffect(() => {
         <div className="text-center mb-8">
           <div className="sm-chip inline-flex items-center gap-2 px-4 py-2 mb-4">
             <TrendingUp className="w-4 h-4" strokeWidth={1.5} />
-            <span className="font-semibold">Your Personalized Results</span>
+            <span className="font-semibold">Your personalised results</span>
           </div>
-          <h3 className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink mb-3">Top 3 Cards Just For You</h3>
+          <h3 className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink mb-3">Top 3 cards just for you</h3>
           <p className="text-base text-brand-text">
-            Based on your ₹{getTotalSpending().toLocaleString()} monthly {selectedCategoryData?.name.toLowerCase()} spending
+            Based on your ₹{getTotalSpending().toLocaleString('en-IN')} monthly {selectedCategoryData?.name.toLowerCase()} spending
           </p>
         </div>
 
@@ -585,23 +591,23 @@ useEffect(() => {
                     <TrendingUp className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
                     <span className="sm-eyebrow">You'll Save</span>
                   </div>
-                  <Badge variant="outline" className="rounded-full text-xs text-brand-ink border-brand-line">Per Year</Badge>
+                  <Badge variant="outline" className="rounded-full text-xs text-brand-ink border-brand-line">Per year</Badge>
                 </div>
                 <p className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink mb-2">
-                  ₹{Math.round(card.net_savings ?? 0).toLocaleString()}
+                  ₹{Math.round(card.net_savings ?? 0).toLocaleString('en-IN')}
                 </p>
                 <div className="space-y-1 text-xs text-brand-muted font-medium">
                   {card.total_savings_yearly ? (
-                    <p>Base savings: ₹{Math.round(card.total_savings_yearly).toLocaleString()}</p>
+                    <p>Base savings: ₹{Math.round(card.total_savings_yearly).toLocaleString('en-IN')}</p>
                   ) : null}
-                  {card.total_extra_benefits ? <p>Milestones: +₹{Math.round(card.total_extra_benefits).toLocaleString()}</p> : null}
+                  {card.total_extra_benefits ? <p>Milestones: +₹{Math.round(card.total_extra_benefits).toLocaleString('en-IN')}</p> : null}
                   {card.airport_lounge_value > 0 && (
                     <>
                       {card.domestic_lounge_value > 0 && (
-                        <p>Domestic lounges: +₹{Math.round(card.domestic_lounge_value).toLocaleString()} ({Math.min(responses['domestic_lounge_usage_quarterly'] || 0, card.domestic_lounges_unlocked || 0)} visits × ₹750)</p>
+                        <p>Domestic lounges: +₹{Math.round(card.domestic_lounge_value).toLocaleString('en-IN')} ({Math.min(responses['domestic_lounge_usage_quarterly'] || 0, card.domestic_lounges_unlocked || 0)} visits × ₹750)</p>
                       )}
                       {card.international_lounge_value > 0 && (
-                        <p>International lounges: +₹{Math.round(card.international_lounge_value).toLocaleString()} ({Math.min(responses['international_lounge_usage_quarterly'] || 0, card.international_lounges_unlocked || 0)} visits × ₹1,250)</p>
+                        <p>International lounges: +₹{Math.round(card.international_lounge_value).toLocaleString('en-IN')} ({Math.min(responses['international_lounge_usage_quarterly'] || 0, card.international_lounges_unlocked || 0)} visits × ₹1,250)</p>
                       )}
                     </>
                   )}
@@ -612,7 +618,7 @@ useEffect(() => {
               {/* Fees */}
               <div className="grid grid-cols-2 gap-3 p-4 bg-brand-surface rounded-panel mb-4">
                 <div className="relative group cursor-default">
-                  <p className="text-xs text-brand-muted">Joining Fee</p>
+                  <p className="text-xs text-brand-muted">Joining fee</p>
                   <p className="font-semibold text-brand-ink">{feeCalc(card.joining_fee_text).display}</p>
                   {feeCalc(card.joining_fee_text).tooltip && (
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-brand-ink text-white text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
@@ -621,7 +627,7 @@ useEffect(() => {
                   )}
                 </div>
                 <div className="relative group cursor-default">
-                  <p className="text-xs text-brand-muted">Annual Fee</p>
+                  <p className="text-xs text-brand-muted">Annual fee</p>
                   <p className="font-semibold text-brand-ink">{feeCalc(card.annual_fee_text).display}</p>
                   {feeCalc(card.annual_fee_text).tooltip && (
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-brand-ink text-white text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
@@ -636,7 +642,7 @@ useEffect(() => {
                 <details className="mb-4 bg-white border border-brand-line rounded-panel p-3">
                   <summary className="cursor-pointer text-sm font-semibold text-brand-primary hover:text-brand-primary-hover flex items-center gap-2">
                     <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
-                    See Detailed Savings Breakdown
+                    See detailed savings breakdown
                   </summary>
                   <div className="mt-3 space-y-3">
                     {/* Spending Category Breakdown */}
@@ -661,13 +667,13 @@ useEffect(() => {
                               </h4>
                               {spendValue > 0 && (
                                 <p className="text-xs text-brand-muted">
-                                  On ₹{spendValue.toLocaleString()} spend
+                                  On ₹{spendValue.toLocaleString('en-IN')} spend
                                 </p>
                               )}
                             </div>
                             <div className="text-right ml-4">
                               <span className="text-lg font-serif font-semibold text-brand-ink">
-                                +₹{Math.round(savingsValue).toLocaleString()}
+                                +₹{Math.round(savingsValue).toLocaleString('en-IN')}
                               </span>
                             </div>
                           </div>
@@ -699,7 +705,7 @@ useEffect(() => {
                     {card.airport_lounge_value > 0 && (
                       <div className="mt-4 pt-4 border-t border-brand-line">
                         <h3 className="sm-eyebrow mb-3">
-                          Airport Lounge Benefits
+                          Airport lounge benefits
                         </h3>
 
                         <div className="space-y-3">
@@ -719,7 +725,7 @@ useEffect(() => {
                                 </div>
                                 <div className="text-right ml-4">
                                   <span className="text-lg font-serif font-semibold text-brand-ink">
-                                    +₹{card.domestic_lounge_value.toLocaleString()}
+                                    +₹{card.domestic_lounge_value.toLocaleString('en-IN')}
                                   </span>
                                 </div>
                               </div>
@@ -742,7 +748,7 @@ useEffect(() => {
                                 </div>
                                 <div className="text-right ml-4">
                                   <span className="text-lg font-serif font-semibold text-brand-ink">
-                                    +₹{card.international_lounge_value.toLocaleString()}
+                                    +₹{card.international_lounge_value.toLocaleString('en-IN')}
                                   </span>
                                 </div>
                               </div>
@@ -753,10 +759,10 @@ useEffect(() => {
                             <div className="bg-brand-surface rounded-panel p-4 border border-brand-line">
                               <div className="flex justify-between items-center">
                                 <span className="font-semibold text-brand-ink">
-                                  Total Lounge Value
+                                  Total lounge value
                                 </span>
                                 <span className="text-xl font-serif font-semibold text-brand-ink">
-                                  +₹{card.airport_lounge_value.toLocaleString()}
+                                  +₹{card.airport_lounge_value.toLocaleString('en-IN')}
                                 </span>
                               </div>
                             </div>
@@ -771,10 +777,10 @@ useEffect(() => {
               {/* CTA Buttons */}
               <div className="space-y-2">
                 {!isApplyDisabled(card) && <Button className="w-full" size="lg" onClick={() => handleApplyNow(card)}>
-                  Apply Now
+                  Apply now
                 </Button>}
                 <Button variant="outline" className="w-full" size="sm" onClick={() => handleViewDetails(card, index)}>
-                  View Details
+                  View details
                 </Button>
               </div>
             </div>
@@ -788,7 +794,7 @@ useEffect(() => {
             </div>
             <h3 className="text-xl md:text-2xl font-serif font-semibold text-brand-ink mb-4">Crunching the numbers...</h3>
             <p className="text-brand-text mb-8">
-              Our AI is analyzing thousands of card combinations to find your perfect match
+              Comparing cards against the spending you entered
             </p>
             <div className="bg-brand-surface rounded-panel p-6 min-h-[100px] flex items-center justify-center">
               <p className="text-base font-medium text-brand-ink animate-fade-in">
@@ -828,7 +834,7 @@ useEffect(() => {
               </Button>
               <Button size="lg" onClick={handleNext} disabled={loading} className="flex-1">
                 {currentQuestionIndex === selectedCategoryData.questions.length - 1 ? <>
-                  Show My Results
+                  Show my results
                   <Sparkles className="ml-2 w-4 h-4" strokeWidth={1.5} />
                 </> : 'Next'}
               </Button>
@@ -848,15 +854,15 @@ useEffect(() => {
           <div className="flex items-center justify-center gap-6 sm:gap-8 text-sm text-brand-text flex-wrap">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-brand-surface border border-brand-line text-brand-accent font-serif font-semibold flex items-center justify-center text-lg">1</div>
-              <span className="font-medium">Choose Category</span>
+              <span className="font-medium">Choose category</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-brand-surface border border-brand-line text-brand-accent font-serif font-semibold flex items-center justify-center text-lg">2</div>
-              <span className="font-medium">Answer Questions</span>
+              <span className="font-medium">Answer questions</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-brand-surface border border-brand-line text-brand-accent font-serif font-semibold flex items-center justify-center text-lg">3</div>
-              <span className="font-medium">Get Top 3 Cards</span>
+              <span className="font-medium">Get top 3 cards</span>
             </div>
           </div>
         </div>)}

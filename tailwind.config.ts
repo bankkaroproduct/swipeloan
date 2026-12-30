@@ -106,10 +106,12 @@ export default {
           500: "hsl(var(--info-500))",
           700: "hsl(var(--info-700))",
         },
-        // Fixerra palette — values live in src/app/globals.css (--brand-*). Opacity modifiers work, e.g. bg-brand-ink/30.
+        // SwipeLoan palette — values live in src/app/globals.css (--brand-*). Opacity modifiers work, e.g. bg-brand-ink/30.
         brand: {
           primary: "rgb(var(--brand-primary) / <alpha-value>)",
           "primary-hover": "rgb(var(--brand-primary-hover) / <alpha-value>)",
+          outline: "rgb(var(--brand-outline) / <alpha-value>)",
+          selected: "rgb(var(--brand-selected) / <alpha-value>)",
           page: "rgb(var(--brand-page) / <alpha-value>)",
           background: "rgb(var(--brand-background) / <alpha-value>)",
           deep: "rgb(var(--brand-deep) / <alpha-value>)",
@@ -145,18 +147,30 @@ export default {
         'card-hover': 'var(--shadow-card-hover)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
-        // Headings use Archivo too
-        serif: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', '"Figtree"', 'system-ui', 'sans-serif'],
+        // Headings
+        serif: ['var(--font-display)', '"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         // No monospace face in the brand; numeric inputs use the UI sans
-        mono: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-sans)', '"Figtree"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-        card: "16px",
-        panel: "12px",
+        card: "20px",
+        panel: "16px",
+      },
+      // Sizes used on swipeloan.in
+      fontSize: {
+        xs: ["12px", "16px"],
+        sm: ["14px", "20px"],
+        base: ["16px", "24px"],
+        lg: ["18px", "27px"],
+        xl: ["20px", "28px"],
+        "2xl": ["22px", "28px"],
+        "3xl": ["28px", "34px"],
+        "4xl": ["34px", "40px"],
+        "5xl": ["54px", "57px"],
       },
       maxWidth: {
         container: "1280px",

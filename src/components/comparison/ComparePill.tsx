@@ -50,7 +50,7 @@ export function ComparePill() {
           <div className="flex items-center justify-between mb-3">
             <span className="sm-eyebrow flex items-center gap-1.5 sm:gap-2">
               <ArrowRightLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
-              <span className="hidden xs:inline">Compare Cards</span>
+              <span className="hidden xs:inline">Compare cards</span>
               <span className="xs:hidden">Compare</span>
             </span>
             <Button
@@ -71,7 +71,7 @@ export function ComparePill() {
                 className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex-shrink-0"
               >
                 {/* Image container — overflow-hidden is scoped here so it does NOT clip the X button */}
-                <div className="absolute inset-0 rounded-[8px] bg-white border border-brand-line overflow-hidden">
+                <div className="absolute inset-0 rounded-[12px] bg-white border border-brand-line overflow-hidden">
                   <img
                     src={card.card_bg_image || card.image || '/placeholder.svg'}
                     alt={card.name}

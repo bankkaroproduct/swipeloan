@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useRef } from "react";
 import { analytics } from "@/services/analytics";
 import { useRouter } from "next/navigation";
@@ -13,6 +13,7 @@ import { redirectToCardApplication } from "@/utils/redirectHandler";
 import { trackBmcApplyNowClicked, trackBmcPageView, trackBmcCardSelected, trackBmcSpendsFilled, trackBmcRevealCardClicked, trackBmcResultsView, trackBmcResultCardClicked, trackBmcResetClicked } from "@/services/journeyTrack";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
+import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import { getCardStatus, isApplyDisabled, CARD_STATUS_LABEL } from '@/utils/cardStatus';
 interface CategorySavings {
@@ -294,7 +295,7 @@ const BeatMyCard = () => {
       ([key, val]) => !key.includes('lounge_usage') && typeof val === 'number' && val > 0
     );
     if (!hasAnySpend) {
-      toast.error("Please answer at least one question so we can find the right card for you!");
+      toast.error("Please answer at least one question so we can find the right card for you");
       return;
     }
     calculateResults();
@@ -479,31 +480,31 @@ const BeatMyCard = () => {
       };
     } = {
       amazon_spends: {
-        name: 'Amazon Shopping',
+        name: 'Amazon shopping',
         emoji: '🛍️'
       },
       flipkart_spends: {
-        name: 'Flipkart Shopping',
+        name: 'Flipkart shopping',
         emoji: '📦'
       },
       other_online_spends: {
-        name: 'Online Shopping',
+        name: 'Online shopping',
         emoji: '💸'
       },
       other_offline_spends: {
-        name: 'Offline Shopping',
+        name: 'Offline shopping',
         emoji: '🏪'
       },
       grocery_spends_online: {
-        name: 'Groceries (Online)',
+        name: 'Groceries (online)',
         emoji: '🥦'
       },
       offline_grocery: {
-        name: 'Groceries (Offline)',
+        name: 'Groceries (offline)',
         emoji: '🛒'
       },
       online_food_ordering: {
-        name: 'Food Delivery',
+        name: 'Food delivery',
         emoji: '🛵'
       },
       fuel: {
@@ -511,15 +512,15 @@ const BeatMyCard = () => {
         emoji: '⛽'
       },
       dining_or_going_out: {
-        name: 'Dining Out',
+        name: 'Dining out',
         emoji: '🥗'
       },
       flights_annual: {
-        name: 'Flight Bookings',
+        name: 'Flight bookings',
         emoji: '✈️'
       },
       hotels_annual: {
-        name: 'Hotel Stays',
+        name: 'Hotel stays',
         emoji: '🛌'
       },
       mobile_phone_bills: {
@@ -536,23 +537,23 @@ const BeatMyCard = () => {
       },
 
       insurance_car_or_bike_annual: {
-        name: 'Vehicle Insurance',
+        name: 'Vehicle insurance',
         emoji: '🚗'
       },
       insurance_health_annual: {
-        name: 'Health Insurance',
+        name: 'Health insurance',
         emoji: '🏥'
       },
       life_insurance: {
-        name: 'Life Insurance',
+        name: 'Life insurance',
         emoji: '🛡️'
       },
       rent: {
-        name: 'House Rent',
+        name: 'House rent',
         emoji: '🏠'
       },
       school_fees: {
-        name: 'School Fees',
+        name: 'School fees',
         emoji: '🎓'
       }
     };
@@ -608,39 +609,14 @@ const BeatMyCard = () => {
   if (step === 'select') {
     return <>
       <Navigation />
-      <div className="min-h-screen bg-brand-page pt-20 sm:pt-24 pb-12 sm:pb-16">
-        <div className="section-shell">
-          {/* Header with Home Button */}
-          <div className="flex items-center justify-between mb-6 sm:mb-8">
-
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10 px-4">
-              <h1 className="text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] font-serif font-semibold text-brand-ink mb-4 sm:mb-5">
-                Beat My Card
-              </h1>
-              <p className="text-base sm:text-lg text-brand-text mb-6 sm:mb-8 max-w-2xl mx-auto">
-                Select your current card and see if Card Genius can find a better match
-              </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
-                  <Sparkles className="w-4 h-4 mr-2" strokeWidth={1.5} />
-                  AI-Powered
-                </Badge>
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
-                  <Shield className="w-4 h-4 mr-2" strokeWidth={1.5} />
-                  Unbiased Results
-                </Badge>
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
-                  <Zap className="w-4 h-4 mr-2" strokeWidth={1.5} />
-                  Instant Comparison
-                </Badge>
-              </div>
-            </div>
-
+      <div className="min-h-screen bg-brand-page pb-16">
+        <PageHero
+          pill="Card tools"
+          title={<>Beat <span className="sl-mark">My Card</span></>}
+          lede="Choose the card you have now and see whether another one would save you more."
+        />
+        <div className="section-shell pt-10">
+          <div className="max-w-4xl mx-auto min-h-[320px]">
             <CardSearchDropdown cards={filteredCards} selectedCard={selectedCard} onCardSelect={handleCardSelect} onClearSelection={() => setSelectedCard(null)} isLoading={isLoading} />
           </div>
         </div>
@@ -666,7 +642,7 @@ const BeatMyCard = () => {
 
             <Button variant="ghost" onClick={() => setStep('select')} className="gap-2">
               <ArrowLeft className="h-4 w-4" />
-              Card Selection
+              Card selection
             </Button>
           </div>
 
@@ -701,7 +677,7 @@ const BeatMyCard = () => {
                 </Button>
 
                 <Button variant="ghost" onClick={handleSkipAll} disabled={isCalculating} className="text-brand-text hover:text-brand-primary hover:bg-transparent font-medium text-sm px-0">
-                  {isCalculating ? "Calculating..." : "Skip All"}
+                  {isCalculating ? "Calculating..." : "Skip all"}
                 </Button>
 
                 <Button onClick={handleNext} disabled={isCalculating} className="px-6 sm:px-8 h-12">
@@ -709,7 +685,7 @@ const BeatMyCard = () => {
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Calculating...
                   </> : currentStep === questions.length - 1 ? <>
-                    See Results
+                    See results
                     <Sparkles className="ml-2 h-4 w-4" />
                   </> : <>
                     Next
@@ -738,18 +714,18 @@ const BeatMyCard = () => {
     const geniusAnnualText = geniusCardData.annual_saving?.toLocaleString('en-IN') || '0';
     const savingsPercent = userCardData.annual_saving > 0 ? ((geniusCardData.annual_saving - userCardData.annual_saving) / userCardData.annual_saving) * 100 : 100;
     const heroGradient = isUserWinner ? 'bg-brand-surface' : 'bg-white';
-    const heroTitle = isUserWinner ? 'You’re already winning!' : 'We Found Your Upgrade!';
+    const heroTitle = isUserWinner ? 'Your current card is the better fit' : 'We found a card that could save you more';
     const heroSubtitle = isUserWinner
       ? `Your ${userCardData.name} already earns ₹${userAnnualText} every year.`
       : `Switch to ${geniusCardData.name} and unlock ₹${savingsDifference.toLocaleString('en-IN')} more annually.`;
     const comparisonBars = [
       {
-        label: 'Your Card',
+        label: 'Your card',
         value: userCardData.annual_saving || 0,
         accent: 'bg-brand-surface text-brand-ink'
       },
       {
-        label: 'Recommended Card',
+        label: 'Recommended card',
         value: geniusCardData.annual_saving || 0,
         accent: 'bg-brand-primary text-white'
       }
@@ -798,31 +774,31 @@ const BeatMyCard = () => {
     const geniusMilestoneValue = geniusCardData.milestone_benefits_only ?? geniusCardData.total_extra_benefits;
     const comparisonRows = [
       {
-        label: 'Milestone / Miles Benefit',
+        label: 'Milestone / miles benefit',
         helper: 'Vouchers or miles earned after hitting spend targets',
         user: formatCurrencyValue(userMilestoneValue),
         genius: formatCurrencyValue(geniusMilestoneValue)
       },
       {
-        label: 'Joining Fee',
+        label: 'Joining fee',
         helper: 'One-time fee in the first year',
         user: formatFee(userCardData.joining_fee_text ?? userCardData.joining_fee ?? userCardData.joining_fees),
         genius: formatFee(geniusCardData.joining_fee_text ?? geniusCardData.joining_fee ?? geniusCardData.joining_fees),
       },
       {
-        label: 'Joining Fee Waiver',
+        label: 'Joining fee waiver',
         helper: 'How the joining fee gets reversed',
         user: formatTextValue(userCardData.joining_fee_offset),
         genius: formatTextValue(geniusCardData.joining_fee_offset)
       },
       {
-        label: 'Annual Fee',
+        label: 'Annual fee',
         helper: 'Yearly renewal fee from year two',
         user: formatFee(userCardData.annual_fee_text ?? userCardData.annual_fee),
         genius: formatFee(geniusCardData.annual_fee_text ?? geniusCardData.annual_fee),
       },
       {
-        label: 'Annual Fee Waiver',
+        label: 'Annual fee waiver',
         helper: 'Spend condition to get annual fee waived',
         user: formatTextValue(userCardData.annual_fee_waiver),
         genius: formatTextValue(geniusCardData.annual_fee_waiver)
@@ -864,7 +840,7 @@ const BeatMyCard = () => {
                 className="gap-2"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Change Card Selection
+                Change card selection
               </Button>
             </div>
 
@@ -876,7 +852,7 @@ const BeatMyCard = () => {
                 <div className="flex-1 space-y-4">
                   <div className="inline-flex items-center gap-2 bg-brand-surface border border-brand-line text-brand-ink rounded-full px-4 py-2 text-xs font-semibold">
                     <Trophy className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
-                    {isUserWinner ? 'Perfect Match' : 'Card Genius Recommendation'}
+                    {isUserWinner ? 'Good match' : 'Card Genius recommendation'}
                   </div>
                   <h1 className="text-4xl md:text-5xl leading-tight tracking-[-0.025em] font-serif font-semibold text-brand-ink">{heroTitle}</h1>
                   <p className="text-base text-brand-text max-w-2xl">{heroSubtitle}</p>
@@ -905,7 +881,7 @@ const BeatMyCard = () => {
 
             {/* Comparison */}
             <section className="sm-card p-6 space-y-6">
-              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">Annual Savings Comparison</h2>
+              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">Annual savings comparison</h2>
               <div className="space-y-6">
                 {comparisonBars.map((bar, idx) => {
                   const percent = maxSavings > 0 ? Math.max((bar.value / maxSavings) * 100, 12) : 12;
@@ -943,7 +919,7 @@ const BeatMyCard = () => {
                     {isWinnerCard && (
                       <div className="absolute -top-4 left-6 bg-brand-surface text-brand-ink border border-brand-line px-4 py-1 rounded-full text-xs font-semibold flex items-center gap-2">
                         <Sparkles className="w-4 h-4" strokeWidth={1.5} />
-                        Winner Choice
+                        Winner choice
                       </div>
                     )}
                     <div className="bg-brand-surface rounded-panel p-6 mb-5">
@@ -971,26 +947,26 @@ const BeatMyCard = () => {
                       )}
                     </div>
                     <div className="rounded-panel bg-brand-surface p-5 text-center space-y-2 mb-6">
-                      <p className="sm-eyebrow">Annual Savings</p>
+                      <p className="sm-eyebrow">Annual savings</p>
                       <p className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">₹{card.annual_saving?.toLocaleString('en-IN') || '0'}</p>
                       <p className="text-sm text-brand-muted">≈ ₹{Math.round((card.annual_saving || 0) / 12).toLocaleString('en-IN')}/month</p>
                     </div>
                     <div className="space-y-3 text-sm text-brand-text">
                       {card.joining_fees && (
                         <div className="flex justify-between border-b border-brand-line pb-2">
-                          <span>Joining Fee</span>
+                          <span>Joining fee</span>
                           <strong className="font-semibold text-brand-ink">₹{card.joining_fees}</strong>
                         </div>
                       )}
                       {card.annual_fee && (
                         <div className="flex justify-between border-b border-brand-line pb-2">
-                          <span>Annual Fee</span>
+                          <span>Annual fee</span>
                           <strong className="font-semibold text-brand-ink">₹{card.annual_fee}</strong>
                         </div>
                       )}
                       {card.welcome_bonus && (
                         <div className="flex justify-between">
-                          <span>Welcome Bonus</span>
+                          <span>Welcome bonus</span>
                           <strong className="font-semibold text-brand-ink">{card.welcome_bonus}</strong>
                         </div>
                       )}
@@ -1008,10 +984,10 @@ const BeatMyCard = () => {
                   <p className="text-sm text-brand-muted">Pulled directly from each card’s actual fees, waivers, and milestone benefits.</p>
                 </div>
                 <div className="overflow-hidden rounded-panel border border-brand-line">
-                  <div className="grid grid-cols-[1.2fr,1fr,1fr] bg-brand-surface text-[11px] font-semibold text-brand-accent uppercase tracking-[0.1em]">
+                  <div className="grid grid-cols-[1.2fr,1fr,1fr] bg-brand-surface text-[11px] font-semibold text-brand-accent">
                     <div className="px-4 py-3">Metric</div>
-                    <div className="px-4 py-3 text-center">Your Card</div>
-                    <div className="px-4 py-3 text-center">Recommended Card</div>
+                    <div className="px-4 py-3 text-center">Your card</div>
+                    <div className="px-4 py-3 text-center">Recommended card</div>
                   </div>
                   {comparisonRows.map(row => (
                     <div key={row.label} className="grid grid-cols-[1.2fr,1fr,1fr] border-t border-brand-line">
@@ -1061,7 +1037,7 @@ const BeatMyCard = () => {
                                 )}
                               </div>
                               <div className="grid sm:grid-cols-2 gap-4 mt-3">
-                                {[{ label: 'Your Card', value: category.userSaving, accent: 'bg-brand-line-strong' }, { label: 'Recommended Card', value: category.geniusSaving, accent: 'bg-brand-positive' }].map(column => (
+                                {[{ label: 'Your card', value: category.userSaving, accent: 'bg-brand-line-strong' }, { label: 'Recommended card', value: category.geniusSaving, accent: 'bg-brand-positive' }].map(column => (
                                   <div key={column.label} className="space-y-2">
                                     <p className="sm-caption">{column.label}</p>
                                     <p className="text-xl font-serif font-semibold text-brand-ink">₹{column.value.toLocaleString('en-IN')}</p>
@@ -1098,7 +1074,7 @@ const BeatMyCard = () => {
                     className="w-full md:flex-1"
                     onClick={() => handleApplyNow(isUserWinner ? userCardData : geniusCardData)}
                   >
-                    Apply for {isUserWinner ? 'This Card' : 'Better Card'}
+                    Apply for {isUserWinner ? 'this card' : 'the better card'}
                     <ArrowRight className="w-5 h-5 ml-2" strokeWidth={1.5} />
                   </Button>
                 )}
@@ -1117,7 +1093,7 @@ const BeatMyCard = () => {
                     setCategorySavings([]);
                   }}
                 >
-                  Try Another Card
+                  Try another card
                 </Button>
               </div>
             </section>
@@ -1147,7 +1123,7 @@ const BeatMyCard = () => {
         setResponses({});
         setSelectedCard(null);
       }}>
-        Start Over
+        Start over
       </Button>
     </div>
   </div>;

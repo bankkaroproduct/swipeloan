@@ -99,7 +99,7 @@ export const CardSearchDropdown = ({
     </div> : <>
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-brand-muted" strokeWidth={1.5} />
-        <Input ref={inputRef} type="text" placeholder="Search for your card..." value={query} onChange={e => setQuery(e.target.value)} onFocus={() => setIsOpen(true)} onKeyDown={handleKeyDown} disabled={isLoading} className="pl-10 h-12 text-base my-0 rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10" />
+        <Input ref={inputRef} type="text" placeholder="Search for your card..." value={query} onChange={e => setQuery(e.target.value)} onFocus={() => setIsOpen(true)} onKeyDown={handleKeyDown} disabled={isLoading} className="pl-10 h-12 text-base my-0 rounded-[12px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10" />
       </div>
 
       {isOpen && <div className="absolute z-50 w-full mt-2 bg-white border border-brand-line rounded-panel max-h-80 overflow-y-auto">

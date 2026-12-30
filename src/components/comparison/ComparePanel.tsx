@@ -83,82 +83,82 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
   const comparisonSections = [
     {
       id: 'fee-eligibility',
-      title: 'Fee & Eligibility',
+      title: 'Fee & eligibility',
       rows: [
-        { key: 'joining_fee_text', label: 'Joining Fee' },
-        { key: 'joining_fee_offset', label: 'Joining Fee Waiver', type: 'html' },
-        { key: 'annual_fee_text', label: 'Annual Fee' },
-        { key: 'annual_fee_waiver', label: 'Annual Fee Waiver', type: 'html' },
-        { key: 'annual_saving', label: 'Annual Savings Potential' },
-        { key: 'min_age', label: 'Minimum Age' },
-        { key: 'max_age', label: 'Maximum Age' },
-        { key: 'income_salaried', label: 'Income (Salaried)' },
-        { key: 'income_self_emp', label: 'Income (Self-Employed)' },
-        { key: 'crif', label: 'Credit Score Required' },
-        { key: 'employment_type', label: 'Employment Type' },
+        { key: 'joining_fee_text', label: 'Joining fee' },
+        { key: 'joining_fee_offset', label: 'Joining fee waiver', type: 'html' },
+        { key: 'annual_fee_text', label: 'Annual fee' },
+        { key: 'annual_fee_waiver', label: 'Annual fee waiver', type: 'html' },
+        { key: 'annual_saving', label: 'Annual savings potential' },
+        { key: 'min_age', label: 'Minimum age' },
+        { key: 'max_age', label: 'Maximum age' },
+        { key: 'income_salaried', label: 'Income (salaried)' },
+        { key: 'income_self_emp', label: 'Income (self-employed)' },
+        { key: 'crif', label: 'Credit score required' },
+        { key: 'employment_type', label: 'Employment type' },
       ],
     },
     {
       id: 'key-benefits',
-      title: 'Key Benefits',
+      title: 'Key benefits',
       rows: [
-        { key: 'product_usps', label: 'All Key Benefits', type: 'usps' },
+        { key: 'product_usps', label: 'All key benefits', type: 'usps' },
       ],
     },
     {
       id: 'best-for',
-      title: 'Best For',
+      title: 'Best for',
       rows: [
-        { key: 'tags', label: 'Best For', type: 'tags' },
+        { key: 'tags', label: 'Best for', type: 'tags' },
       ],
     },
     {
       id: 'rewards',
-      title: 'Rewards & Redemption',
+      title: 'Rewards & redemption',
       rows: [
-        { key: 'reward_conversion_rate', label: 'Reward Conversion Rate', type: 'html' },
-        { key: 'redemption_options', label: 'Redemption Options', type: 'html' },
-        { key: 'redemption_catalogue', label: 'Redemption Catalogue', type: 'link' },
+        { key: 'reward_conversion_rate', label: 'Reward conversion rate', type: 'html' },
+        { key: 'redemption_options', label: 'Redemption options', type: 'html' },
+        { key: 'redemption_catalogue', label: 'Redemption catalogue', type: 'link' },
       ],
     },
     {
       id: 'fee-structure',
-      title: 'Fee Structure',
+      title: 'Fee structure',
       rows: [
-        { key: 'bank_fee_structure.forex_markup', label: 'Foreign Currency Markup' },
-        { key: 'bank_fee_structure.forex_markup_comment', label: 'Forex Markup Details', type: 'html' },
+        { key: 'bank_fee_structure.forex_markup', label: 'Foreign currency markup' },
+        { key: 'bank_fee_structure.forex_markup_comment', label: 'Forex markup details', type: 'html' },
         { key: 'bank_fee_structure.apr_fees', label: 'APR Fees' },
         { key: 'bank_fee_structure.apr_fees_comment', label: 'APR Details', type: 'html' },
-        { key: 'bank_fee_structure.atm_withdrawal', label: 'ATM Withdrawal Charges' },
-        { key: 'bank_fee_structure.atm_withdrawal_comment', label: 'ATM Withdrawal Details', type: 'html' },
-        { key: 'bank_fee_structure.reward_redemption_fees', label: 'Reward Redemption Fees' },
-        { key: 'bank_fee_structure.reward_redemption_fees_comment', label: 'Reward Redemption Details', type: 'html' },
-        { key: 'bank_fee_structure.railway_surcharge', label: 'Railway Surcharge' },
-        { key: 'bank_fee_structure.railway_surcharge_comment', label: 'Railway Surcharge Details', type: 'html' },
-        { key: 'bank_fee_structure.rent_payment_fees', label: 'Rent Payment Fees' },
-        { key: 'bank_fee_structure.rent_payment_fees_comment', label: 'Rent Payment Details', type: 'html' },
-        { key: 'bank_fee_structure.check_payment_fees', label: 'Cheque Payment Fees' },
-        { key: 'bank_fee_structure.check_payment_fees_comment', label: 'Cheque Payment Details', type: 'html' },
-        { key: 'bank_fee_structure.cash_payment_fees', label: 'Cash Payment Fees' },
-        { key: 'bank_fee_structure.cash_payment_fees_comment', label: 'Cash Payment Details', type: 'html' },
-        { key: 'bank_fee_structure.late_payment_fine', label: 'Late Payment Charges' },
-        { key: 'bank_fee_structure.late_payment_annual', label: 'Late Payment (Annual Slabs)' },
-        { key: 'bank_fee_structure.late_payment_comment', label: 'Late Payment Details', type: 'html' },
+        { key: 'bank_fee_structure.atm_withdrawal', label: 'ATM withdrawal charges' },
+        { key: 'bank_fee_structure.atm_withdrawal_comment', label: 'ATM withdrawal details', type: 'html' },
+        { key: 'bank_fee_structure.reward_redemption_fees', label: 'Reward redemption fees' },
+        { key: 'bank_fee_structure.reward_redemption_fees_comment', label: 'Reward redemption details', type: 'html' },
+        { key: 'bank_fee_structure.railway_surcharge', label: 'Railway surcharge' },
+        { key: 'bank_fee_structure.railway_surcharge_comment', label: 'Railway surcharge details', type: 'html' },
+        { key: 'bank_fee_structure.rent_payment_fees', label: 'Rent payment fees' },
+        { key: 'bank_fee_structure.rent_payment_fees_comment', label: 'Rent payment details', type: 'html' },
+        { key: 'bank_fee_structure.check_payment_fees', label: 'Cheque payment fees' },
+        { key: 'bank_fee_structure.check_payment_fees_comment', label: 'Cheque payment details', type: 'html' },
+        { key: 'bank_fee_structure.cash_payment_fees', label: 'Cash payment fees' },
+        { key: 'bank_fee_structure.cash_payment_fees_comment', label: 'Cash payment details', type: 'html' },
+        { key: 'bank_fee_structure.late_payment_fine', label: 'Late payment charges' },
+        { key: 'bank_fee_structure.late_payment_annual', label: 'Late payment (annual slabs)' },
+        { key: 'bank_fee_structure.late_payment_comment', label: 'Late payment details', type: 'html' },
       ],
     },
     {
       id: 'exclusions',
       title: 'Exclusions',
       rows: [
-        { key: 'exclusion_earnings', label: 'Earning Exclusions', type: 'list' },
-        { key: 'exclusion_spends', label: 'Spending Exclusions', type: 'list' },
+        { key: 'exclusion_earnings', label: 'Earning exclusions', type: 'list' },
+        { key: 'exclusion_spends', label: 'Spending exclusions', type: 'list' },
       ],
     },
     {
       id: 'terms',
-      title: 'Terms & Conditions',
+      title: 'Terms & conditions',
       rows: [
-        { key: 'tnc', label: 'Terms & Conditions', type: 'html' },
+        { key: 'tnc', label: 'Terms & conditions', type: 'html' },
       ],
     },
   ];
@@ -280,25 +280,25 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
         const commentValue = getNestedValue(card, commentKey);
         // Only show "Not Available" if both value and comment are empty
         if ((!value || value === 'N/A' || value === '') && (!commentValue || commentValue === 'N/A' || commentValue === '')) {
-          return <span className="text-brand-muted italic">Not Available</span>;
+          return <span className="text-brand-muted italic">Not available</span>;
         }
       }
     } else {
       // For non-fee-structure fields, use original logic
-      if (!value || value === 'N/A' || value === '') return <span className="text-brand-muted italic">Not Available</span>;
+      if (!value || value === 'N/A' || value === '') return <span className="text-brand-muted italic">Not available</span>;
     }
     
     if (row.type === 'rating') return <div className="flex items-center gap-1"><Star className="w-4 h-4 text-brand-accent fill-brand-accent" strokeWidth={1.5} /><span className="font-semibold text-brand-ink">{value}</span></div>;
-    if (row.type === 'usps') return <div className="space-y-2">{(Array.isArray(value) ? value : []).sort((a: any, b: any) => a.priority - b.priority).map((usp: any, idx: number) => (<div key={idx} className="p-2 bg-brand-surface rounded-[8px]"><div className="font-semibold text-sm mb-1 text-brand-ink">{usp.header}</div><div className="text-xs text-brand-text">{usp.description}</div></div>))}</div>;
+    if (row.type === 'usps') return <div className="space-y-2">{(Array.isArray(value) ? value : []).sort((a: any, b: any) => a.priority - b.priority).map((usp: any, idx: number) => (<div key={idx} className="p-2 bg-brand-surface rounded-[12px]"><div className="font-semibold text-sm mb-1 text-brand-ink">{usp.header}</div><div className="text-xs text-brand-text">{usp.description}</div></div>))}</div>;
     if (row.type === 'tags') return <div className="flex flex-wrap gap-2">{(Array.isArray(value) ? value : []).map((t: any) => <span key={t.id || t.name} className="sm-chip">{t.name}</span>)}</div>;
     if (row.type === 'list') return <ul className="list-disc list-inside space-y-1 text-sm text-brand-text">{value.split(',').map((item: string) => item.trim()).filter(Boolean).map((item: string, idx: number) => <li key={idx}>{item}</li>)}</ul>;
-    if (row.type === 'link') return <a href={value} target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline flex items-center gap-1">View Catalogue <ExternalLink className="w-3 h-3" strokeWidth={1.5} /></a>;
+    if (row.type === 'link') return <a href={value} target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline flex items-center gap-1">View catalogue <ExternalLink className="w-3 h-3" strokeWidth={1.5} /></a>;
     if (row.type === 'html') {
       const rowKey = `${row.key}`; const isExpanded = expandedRows.has(rowKey); const needsExpansion = isLongText(value);
-      return <div><div className={cn("prose prose-sm max-w-none text-brand-text", !isExpanded && needsExpansion && "line-clamp-3")} dangerouslySetInnerHTML={{ __html: sanitizeHtml(value) }} />{needsExpansion && <Button variant="link" size="sm" onClick={() => toggleRowExpansion(rowKey)} className="mt-1 p-0 h-auto text-xs">{isExpanded ? <>Show Less <ChevronUp className="w-3 h-3 ml-1" /></> : <>Show More <ChevronDown className="w-3 h-3 ml-1" /></>}</Button>}</div>;
+      return <div><div className={cn("prose prose-sm max-w-none text-brand-text", !isExpanded && needsExpansion && "line-clamp-3")} dangerouslySetInnerHTML={{ __html: sanitizeHtml(value) }} />{needsExpansion && <Button variant="link" size="sm" onClick={() => toggleRowExpansion(rowKey)} className="mt-1 p-0 h-auto text-xs">{isExpanded ? <>Show less <ChevronUp className="w-3 h-3 ml-1" /></> : <>Show more <ChevronDown className="w-3 h-3 ml-1" /></>}</Button>}</div>;
     }
     const rowKey = `${row.key}`; const isExpanded = expandedRows.has(rowKey); const strValue = String(value); const needsExpansion = strValue.length > 150;
-    return <div><div className={cn(!isExpanded && needsExpansion && "line-clamp-3")}>{strValue}</div>{needsExpansion && <Button variant="link" size="sm" onClick={() => toggleRowExpansion(rowKey)} className="mt-1 p-0 h-auto text-xs">{isExpanded ? <>Show Less <ChevronUp className="w-3 h-3 ml-1" /></> : <>Show More <ChevronDown className="w-3 h-3 ml-1" /></>}</Button>}</div>;
+    return <div><div className={cn(!isExpanded && needsExpansion && "line-clamp-3")}>{strValue}</div>{needsExpansion && <Button variant="link" size="sm" onClick={() => toggleRowExpansion(rowKey)} className="mt-1 p-0 h-auto text-xs">{isExpanded ? <>Show less <ChevronUp className="w-3 h-3 ml-1" /></> : <>Show more <ChevronDown className="w-3 h-3 ml-1" /></>}</Button>}</div>;
   };
 
   return (
@@ -306,7 +306,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
       <Dialog open={open} onOpenChange={onOpenChange} modal={false}>
         <DialogContent className="max-w-[98vw] sm:max-w-[95vw] h-[92vh] sm:h-[90vh] p-0 bg-white">
           <DialogHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-brand-line">
-            <DialogTitle className="font-serif font-semibold text-brand-ink text-xl md:text-2xl">Compare Credit Cards</DialogTitle>
+            <DialogTitle className="font-serif font-semibold text-brand-ink text-xl md:text-2xl">Compare credit cards</DialogTitle>
           </DialogHeader>
           <ScrollArea className="h-full px-4 sm:px-6 pb-4 sm:pb-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
@@ -344,7 +344,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                         }}
                       >
                         <Info className="w-4 h-4 mr-2" strokeWidth={1.5} />
-                        View Details
+                        View details
                       </Button>
                     </div>
                   ) : (
@@ -357,7 +357,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                           placeholder="Search for a card..."
                           value={searchQueries[index]}
                           onChange={(e) => handleSearchChange(index, e.target.value)}
-                          className="w-full h-11 text-sm sm:text-base touch-target rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                          className="w-full h-11 text-sm sm:text-base touch-target rounded-[12px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                         />
                         {searchResults[index].length > 0 && (
                           <div className="absolute z-10 w-full bg-white border border-brand-line rounded-panel mt-1 max-h-60 overflow-auto">
@@ -393,7 +393,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand-surface mb-4">
                   <Search className="w-10 h-10 text-brand-accent" strokeWidth={1.5} />
                 </div>
-                <h3 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-2">No Cards Selected</h3>
+                <h3 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-2">No cards selected</h3>
                 <p className="text-brand-text mb-6 max-w-md mx-auto">
                   Search and select at least 2 cards above to start comparing their features, fees, and benefits
                   side-by-side.
@@ -427,12 +427,12 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                               {activeCards.map((card, idx) => (
                                 <div
                                   key={idx}
-                                  className="border border-brand-line rounded-[8px] bg-white px-2.5 py-2 space-y-1"
+                                  className="border border-brand-line rounded-[12px] bg-white px-2.5 py-2 space-y-1"
                                 >
-                                  <div className="text-[10px] font-semibold text-brand-ink line-clamp-2 min-h-[1.5rem]">
+                                  <div className="text-[11px] font-semibold text-brand-ink line-clamp-2 min-h-[1.5rem]">
                                     {card?.name || 'Card'}
                                   </div>
-                                  <div className={cn("text-[10px] leading-snug text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-ink font-semibold")}>
+                                  <div className={cn("text-[11px] leading-snug text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-ink font-semibold")}>
                                     {renderCellValue(card, row)}
                                   </div>
                                 </div>
@@ -530,7 +530,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                       <span className="font-medium text-brand-ink">{detailViewCard.banks?.name}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-brand-muted">Card Type:</span>
+                      <span className="text-brand-muted">Card type:</span>
                       <span className="font-medium text-brand-ink">{detailViewCard.card_type}</span>
                     </div>
                     <div className="flex justify-between items-center">
@@ -569,7 +569,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                 })}
 
                 <Button className="w-full sm-btn-primary" size="lg" onClick={() => handleApply(detailViewCard)}>
-                  Apply Now
+                  Apply now
                 </Button>
               </div>
             </>

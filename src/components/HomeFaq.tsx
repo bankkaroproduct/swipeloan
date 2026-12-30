@@ -1,5 +1,3 @@
-"use client";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { brandConfig } from "@/config/brand.config";
 
 const FAQS = [
@@ -23,19 +21,18 @@ const FAQS = [
 
 export default function HomeFaq() {
   return (
-    <section aria-labelledby="faq-heading" className="sm-section !bg-brand-page !py-14 md:!py-20">
-      <div className="container max-w-[840px]">
-        <h2 id="faq-heading" className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink text-center mb-8">
-          Common questions
-        </h2>
-        <Accordion type="single" collapsible className="sm-card px-6">
-          {FAQS.map((f, i) => (
-            <AccordionItem key={f.q} value={f.q} className={i === FAQS.length - 1 ? "border-b-0" : ""}>
-              <AccordionTrigger className="text-left text-base text-brand-ink gap-4">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-base text-brand-text">{f.a}</AccordionContent>
-            </AccordionItem>
+    <section className="sl-section sl-faq" aria-labelledby="faq-heading">
+      <span className="sl-faq__glow" aria-hidden="true" />
+      <div className="sl-wrap">
+        <div className="sl-section__head sl-section__head--center"><h2 id="faq-heading">Credit card FAQs</h2></div>
+        <div className="sl-faq__list">
+          {FAQS.map((f) => (
+            <details key={f.q}>
+              <summary><span className="sl-faq__q">{f.q}</span></summary>
+              <p>{f.a}</p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

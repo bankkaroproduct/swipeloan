@@ -78,7 +78,7 @@ function TopCardTile({ card, tab }: { card: any; tab: Tab }) {
               aria-label={`Apply now for ${name}`}
               className="sm-btn-primary flex-1 h-11 !px-3 !py-0 whitespace-nowrap"
             >
-              Apply Now
+              Apply now
             </button>
           )}
         </div>
@@ -104,11 +104,11 @@ export default function TopCards({ cards }: { cards: any[] | null }) {
   };
 
   return (
-    <section aria-labelledby="top-cards-heading" className="sm-section !bg-brand-page !py-12 md:!py-20">
-      <div className="container">
+    <section aria-labelledby="top-cards-heading" className="sl-section !pt-12">
+      <div className="sl-wrap">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <h2 id="top-cards-heading" className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
+            <h2 id="top-cards-heading" className="fluid-h2 !font-bold">
               Top cards
             </h2>
             <p className="mt-2 text-base text-brand-text">Choose a category to see what each card gives you and what it costs.</p>
@@ -125,11 +125,7 @@ export default function TopCards({ cards }: { cards: any[] | null }) {
               type="button"
               aria-pressed={t.id === tab.id}
               onClick={() => selectTab(t)}
-              className={`px-4 h-11 rounded-md border text-sm font-medium whitespace-nowrap flex-shrink-0 transition-colors ${
-                t.id === tab.id
-                  ? "bg-brand-primary text-white border-brand-primary"
-                  : "bg-white text-brand-text border-brand-line hover:border-brand-primary hover:text-brand-primary"
-              }`}
+              className="sl-pill flex-shrink-0"
             >
               {t.label}
             </button>

@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "@/components/Link";
 import NavLink from "@/components/NavLink";
 import { analytics } from "@/services/analytics";
@@ -125,7 +125,7 @@ const MobileMenuOverlay = ({
   };
 
   const mobileLinkClass =
-    "block rounded-panel border border-brand-line px-5 py-4 text-base font-medium text-brand-ink hover:border-brand-line-strong hover:bg-brand-surface transition-colors";
+    "block rounded-panel border border-brand-line px-5 py-4 text-base font-medium text-brand-ink hover:border-brand-outline hover:bg-brand-surface transition-colors";
 
   const content = (
     <>
@@ -181,7 +181,7 @@ const MobileMenuOverlay = ({
               className={mobileLinkClass}
               onClick={() => { trackNavDiscoverClicked('discover'); onClose(); }}
             >
-              Discover
+              Credit cards
             </Link>
 
             {/* Tools Section */}
@@ -197,7 +197,7 @@ const MobileMenuOverlay = ({
                       <Link
                         key={tool.to}
                         to={tool.to}
-                        className="block rounded-panel border border-brand-line px-5 py-4 hover:border-brand-line-strong hover:bg-brand-surface transition-colors"
+                        className="block rounded-panel border border-brand-line px-5 py-4 hover:border-brand-outline hover:bg-brand-surface transition-colors"
                         onClick={() => { trackNavToolSelected(tool.label); onClose(); }}
                       >
                         <div className="font-medium text-brand-ink">
@@ -223,12 +223,14 @@ const MobileMenuOverlay = ({
               Blogs
             </Link>
 
+            <a href={brandConfig.contactUrl} className={mobileLinkClass}>Contact</a>
+
             <Link
               to="/card-genius"
               className="sm-btn-primary w-full"
               onClick={() => { trackNavToolSelected('Super Card Genius'); onClose(); }}
             >
-              Find My Card →
+              Find my card →
             </Link>
           </div>
 
@@ -257,7 +259,7 @@ const Navigation = () => {
   });
 
   // Update CSS variable for nav height based on visibility
-  const navHeight = isVisible ? '72px' : '0rem';
+  const navHeight = isVisible ? '80px' : '0rem';
 
   // Body scroll lock with scroll position preservation (iOS friendly)
   useEffect(() => {
@@ -287,7 +289,7 @@ const Navigation = () => {
 
   const navLinks: MobileNavItem[] = useMemo(() => ([
     { label: 'Home', to: '/', action: () => { analytics.trackMenuClick('Home'); trackNavHomeClicked('home'); } },
-    { label: 'Discover', to: '/cards', action: () => { analytics.trackMenuClick('Discover'); trackNavDiscoverClicked('discover'); } },
+    { label: 'Credit cards', to: '/cards', action: () => { analytics.trackMenuClick('Discover'); trackNavDiscoverClicked('discover'); } },
   ]), []);
 
   const toolLinks: MobileNavItem[] = useMemo(() => ([
@@ -307,93 +309,61 @@ const Navigation = () => {
     }
   ]), [navLinks, toolLinks]);
 
-  const navLinkClass = "text-sm font-medium text-brand-text hover:text-brand-primary transition-colors";
-  const navActiveClass = "text-brand-primary";
-
   return <nav
-    className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-brand-line overflow-visible will-change-transform"
-    style={{
-      ...style,
-      '--nav-height': navHeight,
-      backgroundColor: brandConfig.headerBgColor,
-    } as React.CSSProperties}
+    aria-label="Main"
+    className="sl-header fixed top-0 left-0 right-0 z-50 border-b border-brand-line/70 overflow-visible will-change-transform"
+    style={{ ...style, '--nav-height': navHeight } as React.CSSProperties}
   >
-    <div className="container mx-auto overflow-visible">
-      <div className="flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 min-w-0" onClick={() => trackNavLogoClicked()}>
-          {/* Full lockup (icon + wordmark); never retype the name beside it */}
-          <img src={brandConfig.logo} alt={brandConfig.name} className="h-9 w-auto flex-shrink-0 object-contain" />
-        </Link>
+    <div className="sl-wrap flex h-20 items-center gap-7">
+      <Link to="/" className="flex-shrink-0" onClick={() => trackNavLogoClicked()}>
+        {/* Full lockup (icon + wordmark); never retype the name beside it */}
+        <img src={brandConfig.logo} alt={brandConfig.name} className="h-8 md:h-[38px] w-auto object-contain" />
+      </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8">
+      <div className="sl-nav hidden lg:block">
+        <ul>
           {navLinks.map(link => (
-            <NavLink
-              key={link.label}
-              to={link.to!}
-              className={navLinkClass}
-              activeClassName={navActiveClass}
-              onClick={link.action}
-            >
-              {link.label}
-            </NavLink>
+            <li key={link.label}>
+              <NavLink to={link.to!} activeClassName="is-active" onClick={link.action}>{link.label}</NavLink>
+            </li>
           ))}
-
-          {/* Tools Dropdown */}
-          <div className="relative group" onMouseEnter={() => trackNavToolsDropdownOpened()}>
-            <button
-              className={`${navLinkClass} flex items-center gap-1`}
-              onFocus={() => trackNavToolsDropdownOpened()}
-            >
-              Tools
-              <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
+          <li className="sl-has-sub" onMouseEnter={() => trackNavToolsDropdownOpened()}>
+            <button type="button" className="sl-nav__trigger" aria-haspopup="true" onFocus={() => trackNavToolsDropdownOpened()}>
+              Card tools <ChevronDown className="w-4 h-4" aria-hidden />
             </button>
-
-            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full right-0 mt-2 w-72 bg-white border border-brand-line rounded-panel py-2 z-[100]">
+            <ul className="sl-nav__sub">
               {toolLinks.map(tool => (
-                <Link
-                  key={tool.to}
-                  to={tool.to!}
-                  className="block px-4 py-2.5 text-brand-ink hover:bg-brand-surface transition-colors"
-                  onClick={tool.action}
-                >
-                  <div className="text-sm font-medium">{tool.label}</div>
-                  <div className="text-xs text-brand-muted">{tool.description}</div>
-                </Link>
+                <li key={tool.to}>
+                  <Link to={tool.to!} onClick={tool.action}>
+                    <span>{tool.label}</span><small>{tool.description}</small>
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <NavLink
-            to="/blogs"
-            className={navLinkClass}
-            activeClassName={navActiveClass}
-            onClick={() => trackNavBlogsClicked('blogs')}
-          >
-            Blogs
-          </NavLink>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Link
-            to="/card-genius"
-            className="sm-btn-primary hidden lg:inline-flex"
-            onClick={() => { analytics.trackMenuClick('Super Card Genius'); trackNavToolSelected('Super Card Genius'); }}
-          >
-            Find My Card →
-          </Link>
-
-          {/* Mobile menu trigger */}
-          <button
-            ref={menuTriggerRef}
-            className="sm-icon-btn lg:hidden"
-            onClick={() => setIsMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-        </div>
+            </ul>
+          </li>
+          <li>
+            <NavLink to="/blogs" activeClassName="is-active" onClick={() => trackNavBlogsClicked('blogs')}>Blogs</NavLink>
+          </li>
+          <li><a href={brandConfig.contactUrl} onClick={() => analytics.trackMenuClick('Contact')}>Contact</a></li>
+        </ul>
       </div>
+
+      <Link
+        to="/card-genius"
+        className="sl-btn sl-btn--primary sl-btn--sm sl-btn--glow !hidden lg:!inline-flex"
+        onClick={() => { analytics.trackMenuClick('Super Card Genius'); trackNavToolSelected('Super Card Genius'); }}
+      >
+        <span>Find my card</span><ArrowRight aria-hidden />
+      </Link>
+
+      <button
+        ref={menuTriggerRef}
+        className="lg:hidden ml-auto grid place-items-center w-12 h-12 rounded-[12px] border border-brand-line bg-white text-brand-ink"
+        onClick={() => setIsMobileMenuOpen(true)}
+        aria-label="Open navigation menu"
+      >
+        <Menu className="w-5 h-5" />
+      </button>
     </div>
 
     {/* Mobile Menu Drawer (portal overlay) */}

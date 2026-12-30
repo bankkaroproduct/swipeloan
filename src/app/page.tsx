@@ -6,11 +6,11 @@ import { getHomeCards } from "@/lib/homeCards.server";
 import { SITE_URL } from "@/lib/seoUtils";
 
 export const metadata: Metadata = {
-  title: `Compare Credit Cards in India | ${brandConfig.name}`,
+  title: `Compare credit cards in India | ${brandConfig.name}`,
   description:
     `Compare credit cards on ${brandConfig.name}. See fees, rewards, lounge access and estimated savings, then apply with the issuer.`,
   robots: "index, follow",
-  alternates: { canonical: SITE_URL },
+  ...(SITE_URL && { alternates: { canonical: SITE_URL } }),
 };
 
 /** Rebuild the page in the background at most every 10 minutes, so visitors never wait on the card feed. */

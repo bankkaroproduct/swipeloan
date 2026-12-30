@@ -1,5 +1,5 @@
-/** The site's one public address, used for canonical URLs on every deployment. Update this when moving to a custom domain. */
-export const SITE_URL = 'https://fixerra-creditcards.vercel.app';
+/** The site's one public address, used for canonical URLs on every deployment. Set NEXT_PUBLIC_APP_URL per deployment. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || '').replace(/\/$/, '');
 
 export const isWhitelabelDomain = (): boolean => {
   if (typeof window === 'undefined') return false;
@@ -11,7 +11,8 @@ export const isWhitelabelDomain = (): boolean => {
 
 export const getCanonicalUrl = (path: string): string => {
   const cleanPath = path.replace(/\/$/, '') || '/';
-  return `${SITE_URL}${cleanPath}`;
+  const base = SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '');
+  return `${base}${cleanPath}`;
 };
 
 export const isHomePage = (path: string): boolean => {

@@ -158,7 +158,7 @@ export default function RedirectInterstitial() {
             rel="noopener noreferrer"
             className="sm-btn-primary w-full mb-3"
           >
-            Search Apply Online →
+            Search how to apply →
           </a>
           <Link
             href="/cards"
@@ -250,7 +250,7 @@ export default function RedirectInterstitial() {
             onClick={handleCancel}
           >
             <ArrowLeft className="w-4 h-4 mr-2" strokeWidth={1.5} />
-            Cancel & Stay Here
+            Cancel & stay here
           </Button>
         </div>
 
@@ -272,7 +272,7 @@ export default function RedirectInterstitial() {
           <p>
             You're leaving our site. We don't send personal data — only a tracking token for analytics.
             <br />
-            <a href="https://bankkaro.com/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline ml-1">Privacy Policy</a>
+            <a href="https://bankkaro.com/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline ml-1">Privacy policy</a>
           </p>
           <noscript>
             <p className="mt-4 text-brand-warning">

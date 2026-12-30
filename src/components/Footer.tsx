@@ -91,7 +91,7 @@ const Footer = () => {
             </p>
           )}
           <p>
-            <a href={brandConfig.contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary font-medium hover:underline underline-offset-4" onClick={() => trackFooterQuickLinkClicked('Contact Us')}>
+            <a href={brandConfig.siteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary font-medium hover:underline underline-offset-4" onClick={() => trackFooterQuickLinkClicked('Contact Us')}>
               Visit {brandConfig.name} <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </a>
           </p>

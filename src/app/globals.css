@@ -8,33 +8,31 @@
 
 @layer base {
   :root {
-    /* ── Fixerra theme tokens (measured from fixerra.in) ───────────────────
+    /* ── SwipeLoan theme tokens (from swipeloan.in) ──
        Stored as "R G B" triplets so Tailwind opacity modifiers work
        (see tailwind.config.ts → colors.brand).                           */
-    --brand-primary:    31 124 58;    /* #1F7C3A  links, active states, highlights */
-    --brand-page:       252 253 249;  /* #FCFDF9  page */
-    --brand-background: 255 255 255;  /* #FFFFFF  cards, inputs, menus */
-    --brand-surface:    243 247 232;  /* #F3F7E8  sections, light panels */
-    --brand-ink:        41 44 37;     /* #292C25  headings; dark header on card detail */
-    --brand-deep:       0 76 51;      /* #004C33  dark green from the logo mark; hero background */
-    --brand-tint:       185 214 107;  /* light green of the logo tile; highlight on --brand-deep only */
-    --brand-lavender:   120 120 217;  /* #7878D9  small label backgrounds only, at 60% */
-    --brand-positive:   31 124 58;    /* savings and "Lifetime Free" */
+    --brand-primary:    40 120 79;  /* #28784F  links, active states, buttons */
+    --brand-outline:    40 120 79;  /* #28784F  secondary borders, focus */
+    --brand-page:       247 252 249;  /* #F7FCF9  page */
+    --brand-background: 255 255 255;  /* #FFFFFF  cards, inputs, sheets */
+    --brand-surface:    243 248 244;  /* #F3F8F4  light panels */
+    --brand-selected:   232 244 236;  /* #E8F4EC  chips, icon tiles */
+    --brand-ink:        45 58 78;  /* #2D3A4E  headings, values */
+    --brand-deep:       28 91 59;  /* #1C5B3B  dark green */
+    --brand-tint:       122 187 100;  /* #7ABB64  leaf; decoration only */
+    --brand-positive:   40 120 79;  /* savings and "Lifetime free" */
 
-    /* Derived shades */
-    --brand-primary-hover: 32 112 55;   /* #207037  85% primary + 15% ink */
-    /* Fixerra's body copy is ink at 60% (4.0:1 on white, below AA). 72% passes AA at the small sizes used here. */
-    --brand-text:          101 103 98; /* #656762  5.7:1 on white */
-    --brand-muted:         101 103 98; /* #656762 */
-    --brand-line:          229 230 229; /* #E5E6E5  borders, dividers */
-    --brand-line-strong:   137 139 135; /* #898B87  input borders (3.4:1) */
+    --brand-primary-hover: 28 91 59;  /* #1C5B3B */
+    --brand-text:          58 70 89;  /* #3A4659  body */
+    --brand-muted:         95 107 124;  /* #5F6B7C  secondary text */
+    --brand-line:          227 234 229;  /* #E3EAE5  borders */
+    --brand-line-strong:   196 210 201;  /* #C4D2C9  input borders */
 
     /* Eyebrows, headline accents, decorative icons */
     --brand-accent: var(--brand-primary);
 
-    /* Existing semantic tokens kept as-is (not partner colours) */
-    --brand-error:   185 28 28;   /* #B91C1C (6.47:1 on white) */
-    --brand-warning: 180 83 9;    /* #B45309 (5.02:1 on white) */
+    --brand-error:   217 32 32;   /* #D92020 */
+    --brand-warning: 194 65 12;   /* #C2410C */
 
     /* ── Legacy component-primitive aliases (sm-* classes below) ── */
     --sm-primary: rgb(var(--brand-primary));
@@ -44,108 +42,108 @@
     --sm-muted: rgb(var(--brand-muted));
     --sm-error: rgb(var(--brand-error));
     --sm-warning: rgb(var(--brand-warning));
-    --sm-cta-gradient: rgb(var(--brand-primary)); /* solid: white on the lime end of Fixerra's gradient is only 2.1:1 */
+    --sm-cta-gradient: linear-gradient(100deg, #28784f, #2e8553);
 
-    --sm-font-serif: var(--font-sans), "Archivo", system-ui, sans-serif; /* headings: sans */
-    --sm-font-sans: var(--font-sans), "Archivo", system-ui, sans-serif;
-    --sm-tracking-eyebrow: .2em;
+    --sm-font-serif: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif; /* headings */
+    --sm-font-sans: var(--font-sans), "Figtree", system-ui, sans-serif;
+    --sm-tracking-eyebrow: 0;
 
-    --sm-radius-btn: 8px;
+    --sm-radius-btn: 9999px;
     --sm-radius-pill: 9999px;
-    --sm-radius-xl: 16px;
-    --sm-radius-lg: 12px;
-    --sm-radius-md: 8px;
+    --sm-radius-xl: 20px;
+    --sm-radius-lg: 16px;
+    --sm-radius-md: 12px;
     --sm-radius-sm: 4px;
-    --sm-glow: 0 0 24px rgb(var(--brand-ink) / .30);
+    --sm-glow: 0 22px 40px -26px rgb(26 62 45 / .45);
 
     --sm-container: 1280px;
     --sm-gutter: 24px;
     --sm-section-y: 80px;
 
-    /* ── shadcn / Tailwind HSL tokens mapped onto the Fixerra palette ── */
-    --background: 75 50.0% 98.4%;   /* page #FCFDF9 */
-    --foreground: 86 8.6% 15.9%;           /* ink #292C25 */
+    /* ── shadcn / Tailwind HSL tokens mapped onto the SwipeLoan palette ── */
+    --background: 0 0% 100%;   /* white; the page colour is --brand-page */
+    --foreground: 216 26.8% 24.1%;           /* ink swipeloan.in */
 
     --card: 0 0% 100%;
-    --card-foreground: 86 8.6% 15.9%;
+    --card-foreground: 216 26.8% 24.1%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 86 8.6% 15.9%;
+    --popover-foreground: 216 26.8% 24.1%;
 
-    /* "green" scale = positive (#1F7C3A). Only for savings / Lifetime Free. */
-    --mc-green-50: 135 28.6% 94.5%;          /* 8% positive on white */
-    --mc-green-100: 135 28.6% 94.5%;
-    --mc-green-200: 135 28.6% 94.5%;
-    --mc-green-500: 137 60.0% 30.4%;         /* #1F7C3A */
-    --mc-green-600: 137 60.0% 30.4%;
-    --mc-green-700: 137 60.0% 30.4%;
-    --mc-green-900: 86 8.6% 15.9%;
+    /* "green" scale = positive (#1C7F55). Only for savings / Lifetime Free. */
+    --mc-green-50: 140 35.3% 93.3%;          /* 8% positive on white */
+    --mc-green-100: 140 35.3% 93.3%;
+    --mc-green-200: 140 35.3% 93.3%;
+    --mc-green-500: 149 50.0% 31.4%;         /* swipeloan.in */
+    --mc-green-600: 149 50.0% 31.4%;
+    --mc-green-700: 149 50.0% 31.4%;
+    --mc-green-900: 216 26.8% 24.1%;
 
-    --primary: 137 60.0% 30.4%;              /* #1F7C3A */
+    --primary: 149 50.0% 31.4%;              /* swipeloan.in */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 137 60.0% 30.4%;
+    --primary-glow: 149 50.0% 31.4%;
 
-    --secondary: 76 48.4% 93.9%;           /* surface #F3F7E8 */
-    --secondary-foreground: 86 8.6% 15.9%;
+    --secondary: 132 26.3% 96.3%;           /* surface swipeloan.in */
+    --secondary-foreground: 216 26.8% 24.1%;
 
     /* Neutrals derived from ink */
-    --charcoal-50: 60 7.7% 97.5%;           /* 3% ink */
-    --charcoal-100: 76 48.4% 93.9%;        /* surface */
-    --charcoal-200: 120 2.0% 90.0%;          /* line */
-    --charcoal-300: 90 1.7% 76.5%;          /* 28% ink */
-    --charcoal-500: 84 2.5% 39.4%;          /* muted */
-    --charcoal-700: 84 2.5% 39.4%;          /* text */
-    --charcoal-800: 90 4.8% 24.3%;         /* 90% ink */
-    --charcoal-900: 86 8.6% 15.9%;         /* ink */
+    --charcoal-50: 0 0% 97.5%;           /* 3% ink */
+    --charcoal-100: 132 26.3% 96.3%;        /* surface */
+    --charcoal-200: 137 14.3% 90.4%;          /* line */
+    --charcoal-300: 0 0% 76.5%;          /* 28% ink */
+    --charcoal-500: 215 13.2% 42.9%;          /* muted */
+    --charcoal-700: 217 21.1% 28.8%;          /* text */
+    --charcoal-800: 0 0% 20%;         /* 90% ink */
+    --charcoal-900: 216 26.8% 24.1%;         /* ink */
 
-    --success-50: 135 28.6% 94.5%;
-    --success-500: 137 60.0% 30.4%;          /* positive #1F7C3A */
-    --success-700: 137 60.0% 30.4%;
+    --success-50: 140 35.3% 93.3%;
+    --success-500: 149 50.0% 31.4%;          /* positive swipeloan.in */
+    --success-700: 149 50.0% 31.4%;
 
     --warning-50: 26 91% 96%;
-    --warning-500: 26 91% 37%;           /* #B45309 */
+    --warning-500: 17 88.3% 40.4%;           /* #C2410C */
     --warning-700: 26 91% 30%;
 
     --error-50: 0 74% 97%;
-    --error-500: 0 74% 42%;              /* #B91C1C */
+    --error-500: 0 74.3% 48.8%;              /* #D92020 */
     --error-700: 0 74% 35%;
 
-    --info-50: 76 48.4% 93.9%;
-    --info-500: 137 60.0% 30.4%;
-    --info-700: 137 55.6% 28.2%;
+    --info-50: 132 26.3% 96.3%;
+    --info-500: 149 50.0% 31.4%;
+    --info-700: 150 52.9% 23.3%;
 
     /* UI tokens */
-    --muted: 76 48.4% 93.9%;               /* surface — also skeleton fill */
-    --muted-foreground: 84 2.5% 39.4%;      /* muted #656762 */
+    --muted: 132 26.3% 96.3%;               /* surface — also skeleton fill */
+    --muted-foreground: 215 13.2% 42.9%;      /* muted swipeloan.in */
 
-    --accent: 76 48.4% 93.9%;              /* surface — dropdown/menu hover */
-    --accent-foreground: 86 8.6% 15.9%;    /* ink */
+    --accent: 132 26.3% 96.3%;              /* surface — dropdown/menu hover */
+    --accent-foreground: 216 26.8% 24.1%;    /* ink */
 
-    --destructive: 0 74% 42%;
+    --destructive: 0 74.3% 48.8%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 120 2.0% 90.0%;                /* line #E5E6E5 */
-    --input: 90 1.7% 53.7%;                 /* line-strong #898B87 */
-    --ring: 137 60.0% 30.4%;                 /* primary */
+    --border: 137 14.3% 90.4%;                /* line swipeloan.in */
+    --input: 137 14.3% 90.4%;                 /* line-strong swipeloan.in */
+    --ring: 149 50.0% 31.4%;                 /* primary */
 
-    --radius: 0.625rem;
+    --radius: 14px;
 
     /* Gradients — flat brand */
     --gradient-primary: linear-gradient(0deg, rgb(var(--brand-background)), rgb(var(--brand-background)));
-    --gradient-accent: linear-gradient(0deg, rgb(var(--brand-primary)), rgb(var(--brand-primary)));
+    --gradient-accent: var(--sm-cta-gradient);
     --gradient-hero: radial-gradient(ellipse at center, rgb(var(--brand-surface)) 0%, transparent 70%);
     --gradient-card: linear-gradient(0deg, rgb(var(--brand-background)), rgb(var(--brand-background)));
     --gradient-shimmer: linear-gradient(90deg, rgb(var(--brand-background) / 0) 0%, rgb(var(--brand-background) / 0.4) 50%, rgb(var(--brand-background) / 0) 100%);
     --gradient-glass: linear-gradient(0deg, rgb(var(--brand-background) / 0.9), rgb(var(--brand-background) / 0.9));
 
-    /* Shadows — flat design: borders instead of shadows; ink glow is the only shadow */
+    /* Shadows — flat design: borders instead of shadows; one soft green-tinted shadow */
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;
     --shadow-xl: none;
     --shadow-2xl: none;
     --shadow-glow: var(--sm-glow);
-    --shadow-card: none;
+    --shadow-card: var(--sm-glow);
     --shadow-card-hover: var(--sm-glow);
     
     /* Transitions */
@@ -167,9 +165,9 @@
     --z-index-menu: 10000;
 
     /* Typography */
-    --fluid-h1: clamp(2.25rem, 3vw + 1rem, 3.5rem);
-    --fluid-h2: 2.25rem;
-    --fluid-h3: 1.5rem;
+    --fluid-h1: clamp(2.125rem, 4.4vw, 3.5rem);
+    --fluid-h2: clamp(1.75rem, 3vw, 2.5rem);
+    --fluid-h3: 1.375rem;
     --fluid-body-lg: 1rem;
     --fluid-body: 0.875rem;
     --fluid-caption: 0.75rem;
@@ -187,7 +185,8 @@
   }
 
   body {
-    @apply bg-background antialiased;
+    @apply antialiased;
+    background: rgb(var(--brand-page));
     color: var(--sm-text);
     font-family: var(--sm-font-sans);
     font-size: 1rem;
@@ -196,7 +195,8 @@
 
   h1, h2, h3 {
     font-family: var(--sm-font-serif);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--sm-ink);
   }
 
@@ -213,22 +213,11 @@
 
 @layer components {
   .section-shell {
+    /* Same width and gutters as .sl-wrap, so content lines up with the header */
     width: 100%;
-    max-width: var(--layout-max-desktop);
+    max-width: 1180px;
     margin-inline: auto;
-    padding-inline: var(--layout-pad-mobile);
-  }
-
-  @media (min-width: 768px) {
-    .section-shell {
-      padding-inline: var(--layout-pad-tablet);
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .section-shell {
-      padding-inline: var(--layout-pad-desktop);
-    }
+    padding-inline: clamp(20px, 5vw, 72px);
   }
 
   .section-stack {
@@ -317,7 +306,7 @@
   }
   
   .filter-option:hover {
-    border-color: rgb(var(--brand-line-strong));
+    border-color: rgb(var(--brand-outline));
     background: rgb(var(--brand-surface));
   }
   
@@ -409,7 +398,7 @@
     outline-offset: 2px;
   }
   
-  /* Dark (ink) sections, e.g. card detail header: green focus ring is 2.7:1 on ink, so use white */
+  /* Dark (ink) sections, e.g. card detail header: use a white focus ring */
   .brand-on-dark :focus-visible {
     outline: 2px solid rgb(var(--brand-background)) !important;
     outline-offset: 2px;
@@ -594,8 +583,8 @@
     right: 0;
     max-height: 70vh;
     background: hsl(var(--background));
-    border-top-left-radius: 1.5rem;
-    border-top-right-radius: 1.5rem;
+    border-top-left-radius: 23px;
+    border-top-right-radius: 23px;
     z-index: 2000;
     animation: slide-up 0.3s ease-out;
     overflow-y: auto;
@@ -688,9 +677,9 @@
     }
 
     .cg-prev-btn:disabled {
-      border-color: hsl(var(--muted-foreground) / 0.3);
-      color: hsl(var(--muted-foreground));
-      opacity: 0.6;
+      border-color: rgb(var(--brand-line));
+      background-color: rgb(255 255 255 / 0.6);
+      color: rgb(var(--brand-muted));
     }
 
     .cg-skip-all-btn {
@@ -857,10 +846,11 @@
     background: var(--sm-cta-gradient);
     color: rgb(var(--brand-background));
     font-family: var(--sm-font-sans);
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     font-weight: 600;
-    padding: 14px 32px;
+    padding: 12px 24px;
+    min-height: 48px;
     transition: box-shadow 0.2s ease;
   }
   .sm-btn-primary:hover,
@@ -868,7 +858,8 @@
     box-shadow: var(--sm-glow);
   }
   .sm-btn-primary:disabled {
-    opacity: 0.5;
+    background: #E3E3E3;
+    color: rgb(var(--brand-muted));
     box-shadow: none;
     cursor: not-allowed;
   }
@@ -879,21 +870,24 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: var(--sm-radius-btn);
-    background: transparent;
-    border: 1px solid rgb(var(--brand-primary));
-    color: rgb(var(--brand-text));
+    background: rgb(var(--brand-background));
+    border: 1px solid rgb(var(--brand-outline));
+    color: rgb(var(--brand-primary));
     font-family: var(--sm-font-sans);
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     font-weight: 600;
-    padding: 14px 32px;
+    padding: 12px 24px;
+    min-height: 48px;
     transition: background-color 0.2s ease;
   }
   .sm-btn-secondary:hover {
     background-color: rgb(var(--brand-surface));
   }
   .sm-btn-secondary:disabled {
-    opacity: 0.5;
+    border-color: transparent;
+    background: #E3E3E3;
+    color: rgb(var(--brand-muted));
     cursor: not-allowed;
   }
 
@@ -901,8 +895,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: var(--sm-radius-btn);
     border: 1px solid rgb(var(--brand-primary));
     color: rgb(var(--brand-primary));
@@ -914,11 +908,10 @@
 
   .sm-eyebrow {
     font-family: var(--sm-font-sans);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 16px;
     font-weight: 600;
     letter-spacing: var(--sm-tracking-eyebrow);
-    text-transform: uppercase;
     color: rgb(var(--brand-accent));
   }
 
@@ -927,13 +920,12 @@
     align-items: center;
     gap: 0.25rem;
     border-radius: var(--sm-radius-pill);
-    background: rgb(var(--brand-lavender) / .6);
+    background: rgb(var(--brand-selected));
     color: rgb(var(--brand-ink));
-    font-size: 10px;
+    font-size: 11px;
     line-height: 16px;
     font-weight: 600;
     letter-spacing: var(--sm-tracking-eyebrow);
-    text-transform: uppercase;
     padding: 4px 10px;
   }
 
@@ -955,7 +947,7 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .sm-card-hover:hover {
-    border-color: rgb(var(--brand-line-strong));
+    border-color: rgb(var(--brand-outline));
     box-shadow: var(--sm-glow);
   }
 
@@ -973,15 +965,14 @@
   .sm-caption {
     font-size: 11px;
     line-height: 16px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--sm-muted);
   }
 
   .sm-hero-bg {
-    background-color: rgb(var(--brand-page));
-    background-image:
-      radial-gradient(ellipse at center, rgb(var(--brand-surface)) 0%, transparent 70%),
-      repeating-radial-gradient(circle at center, transparent 0, transparent 79px, rgb(var(--brand-surface)) 80px, transparent 81px);
+    background:
+      radial-gradient(48% 54% at 88% 4%, rgb(122 187 100 / .46) 0%, rgb(122 187 100 / 0) 64%),
+      radial-gradient(40% 46% at 66% 32%, rgb(95 182 138 / .26) 0%, rgb(95 182 138 / 0) 68%),
+      radial-gradient(46% 52% at 2% 94%, rgb(75 158 159 / .20) 0%, rgb(75 158 159 / 0) 66%),
+      linear-gradient(170deg, #f2f9f4 0%, #e9f4ed 56%, #dff0e6 100%);
   }
 }

@@ -294,7 +294,7 @@ export default function EligibilityDialog({
       <Dialog open={open && !showResult} onOpenChange={handleDialogOpenChange}>
         <DialogContent className="sm:max-w-[500px] sm:rounded-card" aria-labelledby="eligibility-dialog-title">
           <DialogHeader>
-            <DialogTitle id="eligibility-dialog-title" className="font-serif font-semibold text-brand-ink text-xl md:text-2xl leading-snug tracking-normal">Quick Eligibility Check - No Docs</DialogTitle>
+            <DialogTitle id="eligibility-dialog-title" className="font-serif font-semibold text-brand-ink text-xl md:text-2xl leading-snug tracking-normal">Quick eligibility check, no documents needed</DialogTitle>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -349,7 +349,7 @@ export default function EligibilityDialog({
 
             {/* Employment Status */}
             <div className="space-y-2">
-              <Label htmlFor="employment" className="sm-eyebrow block">Employment Status</Label>
+              <Label htmlFor="employment" className="sm-eyebrow block">Employment status</Label>
               <RadioGroup
                 value={formData.empStatus}
                 onValueChange={(value) => {

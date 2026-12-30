@@ -21,7 +21,8 @@ const ALLOWED_ORIGINS = [
     'http://localhost:3001',
     'http://localhost:3004',
     'https://bankkaro.com',
-    'https://fixerra-creditcards.vercel.app',
+    // Set by Vercel, so the deployment's own address works before a custom domain is configured
+    process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
 ].filter(Boolean) as string[];
 
 export async function POST(request: NextRequest) {

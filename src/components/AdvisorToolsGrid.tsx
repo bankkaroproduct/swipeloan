@@ -60,44 +60,25 @@ const AdvisorToolsGrid = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="sm-section">
-      <div className="container">
-        <div className="text-center mb-12">
-          <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
-            Not sure which card to pick?
-          </h2>
-          <p className="mt-4 text-base text-brand-text max-w-[672px] mx-auto">
-            Start with your spending, the card you already have, or a single category.
-          </p>
+    <section ref={sectionRef} className="sl-section">
+      <div className="sl-wrap">
+        <div className="sl-choose__head">
+          <p className="sl-eyebrow">Card finder tools</p>
+          <h2>Three ways to find your card</h2>
+          <p className="sl-lede">Start with your spending, the card you already have, or a single category.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ul className="sl-choose__list sl-choose__list--3">
           {tools.map((tool) => (
-            <Link
-              to={tool.to}
-              key={tool.title}
-              onClick={() => tool.onTrack()}
-              className="group sm-card sm-card-hover p-6 flex flex-col"
-            >
-              {/* Icon */}
-              <div className="sm-icon-chip mb-5">
-                <tool.icon className="h-5 w-5" strokeWidth={1.5} />
-              </div>
-
-              <h3 className="font-serif font-semibold text-2xl text-brand-ink mb-2">
-                {tool.title}
-              </h3>
-
-              <p className="text-sm leading-relaxed text-brand-text mb-6 flex-1">
-                {tool.description}
-              </p>
-
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary group-hover:gap-2 transition-all">
-                {tool.cta} <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </span>
-            </Link>
+            <li key={tool.title}>
+              <Link to={tool.to} onClick={() => tool.onTrack()}>
+                <span className="sl-choose__icon"><tool.icon aria-hidden /></span>
+                <h3>{tool.title}</h3>
+                <p>{tool.description}</p>
+                <span className="sl-more">{tool.cta} <ArrowRight aria-hidden /></span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
